@@ -29,7 +29,12 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const getDialog = () => screen.findByRole('dialog', { name: 'Settings' })
+// Waits out the enter animation: mid-fade it scales the box and fails the contrast check.
+const getDialog = async () => {
+  const dialog = await screen.findByRole('dialog', { name: 'Settings' })
+  await waitFor(() => expect(getComputedStyle(dialog).opacity).toBe('1'))
+  return dialog
+}
 const getLeft = (element: Element) => Math.round(element.getBoundingClientRect().left)
 
 export const Basic: Story = {
@@ -49,8 +54,6 @@ export const KeyboardMoveAndResize: Story = {
     const { canvas } = context
     await userEvent.click(canvas.getByRole('button', { name: 'Open' }))
     const dialog = await getDialog()
-    // Wait out the enter animation, which scales the box.
-    await waitFor(() => expect(getComputedStyle(dialog).opacity).toBe('1'))
     screen.getByRole('button', { name: 'Move or resize' }).focus()
 
     const left = getLeft(dialog)
