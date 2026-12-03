@@ -17,6 +17,11 @@
   background: var(--mk-backdrop);
   z-index: var(--mk-z);
 }
+.mk-scroll-lock {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mk-z);
+}
 .mk-backdrop--passive {
   pointer-events: none;
 }

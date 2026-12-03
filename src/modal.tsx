@@ -26,7 +26,7 @@ export function Modal(props: ModalProps) {
   return (
     <Dialog.Root modal={isModal} {...rootProps}>
       <Dialog.Portal>
-        {hasBackdrop && <ModalBackdrop isModal={isModal} />}
+        <ModalBackdrop isModal={isModal} hasBackdrop={hasBackdrop} />
         <div className="mk-viewport">
           <ModalWindow modalProps={props} focusHandlers={focusHandlers} />
         </div>

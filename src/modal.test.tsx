@@ -175,6 +175,13 @@ describe('scroll lock', () => {
     expect(document.body).not.toHaveAttribute('data-scroll-locked')
   })
 
+  // Radix keeps the lock inside Dialog.Overlay, so it must render even with no backdrop.
+  it('locks scroll for a modal without a backdrop', async () => {
+    render(<Harness hasBackdrop={false} />)
+    await openIt()
+    expect(document.body).toHaveAttribute('data-scroll-locked')
+  })
+
   it('does not lock scroll for non-modal windows', async () => {
     render(<Harness isModal={false} />)
     await openIt()
