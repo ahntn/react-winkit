@@ -3,20 +3,121 @@
 > **This is a portfolio project.** It is not used in production and has no users.
 > Any number in this README is measured in this repository.
 
-An accessible React modal (draggable and resizable) plus a modal manager.
-Work in progress: milestone 4 of 5.
+An accessible React modal that can be dragged and resized, plus a modal manager.
 
-## Status
+Not yet published to npm.
 
-- `Modal`: portal, focus trap, scroll lock, ARIA, modal and non-modal modes.
-- Drag by the header and resize from edges and corners, with pointer events. Controlled or
-  uncontrolled geometry, size limits, viewport clamping.
-- Keyboard: focus "Move or resize", then arrows move and Shift+arrows resize. Escape closes.
-- Enter, exit and snap-back motion, respecting `prefers-reduced-motion`.
-- Below 640px (`sheetBreakpoint`): a full-screen sheet with moving and resizing off.
-- Manager: `ModalProvider` and `useModals().open(Component, props)`, which resolves to
-  `{ status: 'closed', value }` or `{ status: 'dismissed' }`. Stacking, bring-to-front,
-  Escape and focus return.
-- Touch is not yet tested on a physical device.
+## Install
 
-See `docs/adr/` for design decisions.
+```bash
+pnpm add modal-kit
+```
+
+React and React DOM are peer dependencies (`>=18`). The test suite runs on React 19 only.
+
+## One modal
+
+```tsx
+import { useState } from 'react'
+import { Modal } from 'modal-kit'
+import 'modal-kit/styles.css'
+
+export function Settings() {
+  const [isOpen, setIsOpen] = useState(false)
+  return (
+    <>
+      <button onClick={() => setIsOpen(true)}>Settings</button>
+      <Modal isOpen={isOpen} onOpenChange={setIsOpen} title="Settings">
+        <p>Content</p>
+      </Modal>
+    </>
+  )
+}
+```
+
+## Many modals
+
+Wrap the app in `ModalProvider`. A component you open renders its own `<Modal>` and
+receives `close(value)` and `dismiss()` alongside your props.
+
+```tsx
+import { Modal, ModalProvider, useModals, type ModalControls } from 'modal-kit'
+
+function Confirm(props: { name: string } & ModalControls<boolean>) {
+  const { name, close } = props
+  return (
+    <Modal title={`Delete ${name}?`}>
+      <button onClick={() => close(true)}>Delete</button>
+    </Modal>
+  )
+}
+
+function DeleteButton() {
+  const { open } = useModals()
+  const onClick = async () => {
+    const result = await open(Confirm, { name: 'draft' })
+    if (result.status === 'closed') {
+      console.log('confirmed', result.value)
+    }
+  }
+  return <button onClick={onClick}>Delete</button>
+}
+
+export const App = () => (
+  <ModalProvider>
+    <DeleteButton />
+  </ModalProvider>
+)
+```
+
+`open` also takes `{ opener }`, the element to return focus to. `dismissAll()` closes
+everything.
+
+## `Modal` props
+
+| Prop                          | Default      | Meaning                                                  |
+| ----------------------------- | ------------ | -------------------------------------------------------- |
+| `title`, `children`           | required     | Heading (also the accessible name) and body              |
+| `description`                 |              | Accessible description                                   |
+| `isOpen`, `isDefaultOpen`     | closed       | Controlled or uncontrolled open state                    |
+| `onOpenChange`                |              | Called with the next open state                          |
+| `isModal`                     | `true`       | `false`: a floating window, no focus trap or scroll lock |
+| `hasBackdrop`                 | `isModal`    | Dim the page                                             |
+| `shouldCloseOnEscape`         | `true`       |                                                          |
+| `initialFocus`                | close button | Ref to focus on open                                     |
+| `position`, `defaultPosition` | centred      | Offset from the centred placement                        |
+| `size`, `defaultSize`         | automatic    | `size={null}` means automatic                            |
+| `minSize`, `maxSize`          | 240 x 160    | Limits for resizing by the user                          |
+| `onGeometryChange`            |              | `(rect, 'move' \| 'resize' \| 'end')`                    |
+| `sheetBreakpoint`             | `640`        | Narrower screens get a full-screen sheet; `0` disables   |
+
+## Behaviour
+
+- Drag by the header; resize from any edge or corner.
+- Keyboard: focus "Move or resize", then arrows move and Shift+arrows resize.
+- Motion respects `prefers-reduced-motion`.
+- Theme with the `--mk-*` CSS variables in `styles.css`.
+
+Focus trap, scroll lock and parts of the dialog semantics come from
+[Radix Dialog](https://www.radix-ui.com/primitives/docs/components/dialog). Drag, resize
+and the manager are written here.
+
+## Known limitations
+
+- Tab stays inside a window even when it is not modal.
+- Screen readers are not told the new position or size after an arrow key.
+- Touch is not tested on a physical device.
+- Newly opened windows are not cascaded; they start on top of each other.
+- No localStorage: save geometry yourself through `onGeometryChange`.
+
+Design decisions are in [`docs/adr/`](docs/adr).
+
+## Development
+
+```bash
+pnpm install
+```
+
+```bash
+pnpm verify
+```
