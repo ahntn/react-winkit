@@ -128,6 +128,14 @@ All available variables are listed in [`src/styles.css`](src/styles.css).
 
 111 unit tests run with [Vitest](https://vitest.dev/) in jsdom, plus accessibility checks in a real Chromium browser via Storybook's Vitest plugin.
 
+| Metric | Coverage |
+| ------ | -------- |
+| Statements | 97.9% (475 / 485) |
+| Branches | 93.9% (231 / 246) |
+| Functions | 98.5% (134 / 136) |
+| Lines | 98.0% (450 / 459) |
+
+
 | Area | What is covered |
 | ---- | --------------- |
 | Geometry | `clampPosition`, `resizeRect`, `fitSize`, coordinate conversions, all 8 resize directions |
