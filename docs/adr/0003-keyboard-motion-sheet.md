@@ -21,5 +21,5 @@
 
 - Focus returns to the opener when the exit animation ends, not when it starts.
 - Screen readers are not told the new position or size after a key press.
-- The non-modal Tab loop from ADR 0001 is unchanged and still open.
+- The non-modal Tab loop from ADR 0001 was revisited and stays as a known limitation.
 - Touch uses the same pointer events. It has not been tried on a physical device.
