@@ -5,6 +5,7 @@ export type ManagedBinding = {
   id: number
   isOpen: boolean
   layer: number
+  slot: number
   /** Focus targets in order of preference; the first still on the page wins. */
   openers: HTMLElement[]
   dismiss: () => void

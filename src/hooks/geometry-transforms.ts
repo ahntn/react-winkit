@@ -14,10 +14,7 @@ const DEFAULT_MAX_SIZE = { width: Infinity, height: Infinity }
 /** The rules for a user's move or resize, shared by pointer and keyboard input. */
 export function createTransforms(geometry: WindowGeometry, props: GeometryProps) {
   const { minSize = DEFAULT_MIN_SIZE, maxSize = DEFAULT_MAX_SIZE } = props
-  const getScreen = () => ({
-    viewport: geometry.getViewport(),
-    headerHeight: geometry.getHeaderHeight(),
-  })
+  const getScreen = () => ({ viewport: geometry.getViewport() })
 
   const move = (start: Rect, delta: Position): Rect => {
     const offset = { x: start.x + delta.x, y: start.y + delta.y }

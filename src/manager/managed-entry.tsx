@@ -11,13 +11,14 @@ type ManagedEntryProps = {
 
 export function ManagedEntry(props: ManagedEntryProps) {
   const { store, entry } = props
-  const { id, status, layer, content } = entry
+  const { id, status, layer, slot, content } = entry
 
   const binding = useMemo<ManagedBinding>(
     () => ({
       id,
       isOpen: status === 'open',
       layer,
+      slot,
       openers: content.openers,
       dismiss: () => store.dismiss(id),
       // Radix restores focus in a timeout after unmounting. Queue behind it, so that
@@ -29,7 +30,7 @@ export function ManagedEntry(props: ManagedEntryProps) {
       bringToFront: () => store.bringToFront(id),
       configure: (options) => store.configure(id, options),
     }),
-    [store, id, status, layer, content],
+    [store, id, status, layer, slot, content],
   )
 
   return (

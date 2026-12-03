@@ -51,6 +51,18 @@ describe('lifecycle', () => {
 })
 
 describe('stack rules', () => {
+  it('reuses the lowest free cascade slot', () => {
+    const store = createModalStore<string>()
+    const slots = () => store.getSnapshot().map((entry) => entry.slot)
+    const first = store.open('a')
+    store.open('b')
+    expect(slots()).toEqual([0, 1])
+    store.dismiss(first.id)
+    store.exited(first.id)
+    store.open('c')
+    expect(slots()).toEqual([1, 0])
+  })
+
   it('brings a window to the front without reordering mount order', () => {
     const { store, ids, backToFront } = setup(false, false, false)
     const [a, b, c] = ids

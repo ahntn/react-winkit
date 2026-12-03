@@ -39,6 +39,11 @@ export type ModalProps = GeometryProps & {
   isModal?: boolean
   /** Dim the page behind. Defaults to the value of `isModal`. */
   hasBackdrop?: boolean
+  /**
+   * Adds a header button (and header double-click) that fills the screen and restores
+   * the previous position and size. Default `false`.
+   */
+  canMaximize?: boolean
   /** Close on Escape. Default `true`. */
   shouldCloseOnEscape?: boolean
   /**

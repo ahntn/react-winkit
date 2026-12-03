@@ -36,6 +36,29 @@ function Launcher() {
   )
 }
 
+function Note(props: { number: number } & ModalControls<void>) {
+  const { number } = props
+  return (
+    <Modal title={`Window ${number}`} isModal={false} hasBackdrop={false} canMaximize>
+      <p>Click to focus. Drag, resize or maximize.</p>
+    </Modal>
+  )
+}
+
+function Desktop() {
+  const { open } = useModals()
+  const [count, setCount] = useState(0)
+  const onClick = () => {
+    setCount(count + 1)
+    void open(Note, { number: count + 1 })
+  }
+  return (
+    <button type="button" onClick={onClick}>
+      New window
+    </button>
+  )
+}
+
 function Demo() {
   return (
     <ModalProvider>
@@ -65,5 +88,27 @@ export const Stacked: Story = {
 
     await userEvent.click(screen.getByRole('button', { name: 'Done' }))
     await waitFor(() => expect(canvas.getByText('Last result: closed')).toBeVisible())
+  },
+}
+
+export const Windows: Story = {
+  render: () => (
+    <ModalProvider>
+      <Desktop />
+    </ModalProvider>
+  ),
+  play: async (context) => {
+    const { canvas } = context
+    const opener = canvas.getByRole('button', { name: 'New window' })
+    await userEvent.click(opener)
+    await userEvent.click(opener)
+    const first = await screen.findByRole('dialog', { name: 'Window 1' })
+    const second = await screen.findByRole('dialog', { name: 'Window 2' })
+    await waitFor(() => expect(getComputedStyle(second).opacity).toBe('1'))
+    await expect(second.getBoundingClientRect().left).toBeGreaterThan(
+      first.getBoundingClientRect().left,
+    )
+    await userEvent.click(screen.getByRole('heading', { name: 'Window 1' }))
+    await expect(second).toBeVisible()
   },
 }

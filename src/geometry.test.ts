@@ -2,7 +2,6 @@ import {
   clampPosition,
   fitSize,
   resizeRect,
-  rubberBand,
   toOffset,
   toTopLeft,
   type Rect,
@@ -19,7 +18,6 @@ const resize = (overrides: Partial<Resize>) =>
     direction: 'se',
     delta: { x: 0, y: 0 },
     viewport,
-    headerHeight: 40,
     minSize: { width: 200, height: 100 },
     maxSize: { width: Infinity, height: Infinity },
     ...overrides,
@@ -42,7 +40,7 @@ describe('offset conversion', () => {
 })
 
 describe('clampPosition', () => {
-  const bounds = { size: start, viewport, headerHeight: 40 }
+  const bounds = { size: start, viewport }
 
   it('leaves a reachable position alone', () => {
     expect(clampPosition({ x: 50, y: -50 }, bounds)).toEqual({ x: 50, y: -50 })
@@ -52,9 +50,8 @@ describe('clampPosition', () => {
     expect(clampPosition({ x: -999, y: -999 }, bounds)).toEqual({ x: -300, y: -250 })
   })
 
-  it('stops at the right edge and keeps the header above the bottom', () => {
-    // y: top may reach 800 - 40 = 760, which is 510 below centre.
-    expect(clampPosition({ x: 999, y: 999 }, bounds)).toEqual({ x: 300, y: 510 })
+  it('stops at the right and bottom edges', () => {
+    expect(clampPosition({ x: 999, y: 999 }, bounds)).toEqual({ x: 300, y: 250 })
   })
 
   it('pins a window larger than the viewport to the top-left', () => {
@@ -100,13 +97,6 @@ describe('resizeRect', () => {
   it('does not clamp the axis that is not being resized', () => {
     const rect = resize({ direction: 'e', minSize: { width: 200, height: 500 } })
     expect(rect.height).toBe(300)
-  })
-})
-
-describe('rubberBand', () => {
-  it('follows only part of the way past the limit', () => {
-    expect(rubberBand(200, 100)).toBe(130)
-    expect(rubberBand(100, 100)).toBe(100)
   })
 })
 

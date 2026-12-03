@@ -84,6 +84,7 @@ everything.
 | `isModal`                     | `true`       | `false`: a floating window, no focus trap or scroll lock |
 | `hasBackdrop`                 | `isModal`    | Dim the page                                             |
 | `shouldCloseOnEscape`         | `true`       |                                                          |
+| `canMaximize`                 | `false`      | Maximize and restore button; header double-click too     |
 | `initialFocus`                | close button | Ref to focus on open                                     |
 | `position`, `defaultPosition` | centred      | Offset from the centred placement                        |
 | `size`, `defaultSize`         | automatic    | `size={null}` means automatic                            |
@@ -93,7 +94,10 @@ everything.
 
 ## Behaviour
 
-- Drag by the header; resize from any edge or corner.
+- Drag by the header; resize from any edge or corner. Dragging stops at the screen edge.
+- Several windows: open them with `isModal={false}`. Clicking one brings it to the front and
+  closes nothing. The manager offsets each new one from the others.
+- A modal dialog (the default) still blocks the page and closes on a backdrop click.
 - Keyboard: focus "Move or resize", then arrows move and Shift+arrows resize.
 - Motion respects `prefers-reduced-motion`.
 - Theme with the `--mk-*` CSS variables in `styles.css`.
@@ -107,7 +111,6 @@ and the manager are written here.
 - Tab stays inside a window even when it is not modal.
 - Screen readers are not told the new position or size after an arrow key.
 - Touch is not tested on a physical device.
-- Newly opened windows are not cascaded; they start on top of each other.
 - No localStorage: save geometry yourself through `onGeometryChange`.
 
 Design decisions are in [`docs/adr/`](docs/adr).

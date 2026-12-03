@@ -1,4 +1,3 @@
-import { useReducedMotion } from 'motion/react'
 import type { PointerEvent } from 'react'
 
 import type { Position, Rect, ResizeDirection } from '../geometry'
@@ -12,7 +11,6 @@ const INTERACTIVE = 'button, a, input, select, textarea, label'
 
 export function useGeometryGestures(geometry: WindowGeometry, props: GeometryProps) {
   const bind = usePointerGesture()
-  const isReducedMotion = useReducedMotion()
   const transforms = createTransforms(geometry, props)
 
   const createSession = (
@@ -29,19 +27,12 @@ export function useGeometryGestures(geometry: WindowGeometry, props: GeometryPro
         }
         last = toRect(start, delta)
         geometry.commit(last, phase === 'resize')
-        if (phase === 'move' && !isReducedMotion) {
-          geometry.stretch({ x: start.x + delta.x, y: start.y + delta.y }, last)
-        }
         props.onGeometryChange?.(last, phase)
       },
       end: () => {
-        if (!last) {
-          return
+        if (last) {
+          props.onGeometryChange?.(last, 'end')
         }
-        if (phase === 'move') {
-          geometry.settle(last)
-        }
-        props.onGeometryChange?.(last, 'end')
       },
     }
   }

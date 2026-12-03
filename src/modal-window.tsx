@@ -2,6 +2,7 @@ import * as Dialog from '@radix-ui/react-dialog'
 import { motion, useReducedMotion } from 'motion/react'
 import { useContext, type RefObject } from 'react'
 
+import { withCascade } from './cascade'
 import { getDismissHandlers } from './dismiss-handlers'
 import type { useOpenerFocus } from './hooks/use-opener-focus'
 import { useWindowControls } from './hooks/use-window-controls'
@@ -25,10 +26,10 @@ export function ModalWindow(props: ModalWindowProps) {
   const { modalProps, focusHandlers, closeRef } = props
   const { title, description, children } = modalProps
   const { isModal = true, shouldCloseOnEscape = true } = modalProps
-  const controls = useWindowControls(modalProps)
-  const { isSheet, style, windowRef, headerRef } = controls
-  const presence = getPresence(useReducedMotion(), true)
   const managed = useContext(ManagedContext)
+  const controls = useWindowControls(withCascade(modalProps, managed?.slot))
+  const { isSheet, isMaximized, isFixed, style, windowRef } = controls
+  const presence = getPresence(useReducedMotion(), true)
 
   return (
     <Dialog.Content
@@ -52,15 +53,17 @@ export function ModalWindow(props: ModalWindowProps) {
         onFocusCapture={managed?.bringToFront}
         // The sheet is pure CSS over the same element, so geometry survives rotation.
         data-sheet={isSheet || undefined}
+        data-maximized={isMaximized || undefined}
         style={style}
         {...presence}
       >
         <ModalHeader
           title={title}
-          headerRef={headerRef}
+          isMaximized={isMaximized}
+          toggleMaximize={controls.toggleMaximize}
           closeRef={closeRef}
-          dragHandlers={isSheet ? undefined : controls.dragHandlers}
-          keyboardHandlers={isSheet ? undefined : controls.keyboardHandlers}
+          dragHandlers={isFixed ? undefined : controls.dragHandlers}
+          keyboardHandlers={isFixed ? undefined : controls.keyboardHandlers}
         />
         {description ? (
           <Dialog.Description className="mk-description">
@@ -71,7 +74,7 @@ export function ModalWindow(props: ModalWindowProps) {
         <ManagedContext.Provider value={null}>
           <div className="mk-body">{children}</div>
         </ManagedContext.Provider>
-        {isSheet ? null : <ResizeHandles getHandlers={controls.getResizeHandlers} />}
+        {isFixed ? null : <ResizeHandles getHandlers={controls.getResizeHandlers} />}
       </motion.div>
     </Dialog.Content>
   )

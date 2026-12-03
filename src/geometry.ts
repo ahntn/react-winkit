@@ -37,21 +37,15 @@ export function toOffset(topLeft: Position, size: Size, viewport: Size): Positio
   }
 }
 
-const RUBBER_BAND = 0.3
+type Bounds = { size: Size; viewport: Size }
 
-/** Where to draw a drag that has gone past its limit: a fraction of the way beyond. */
-export const rubberBand = (raw: number, limit: number) =>
-  limit + (raw - limit) * RUBBER_BAND
-
-type Bounds = { size: Size; viewport: Size; headerHeight: number }
-
-/** Keeps the whole header on screen. The body may hang off the bottom. */
+/** Keeps the whole window on screen. One larger than the screen is pinned top-left. */
 export function clampPosition(offset: Position, bounds: Bounds): Position {
-  const { size, viewport, headerHeight } = bounds
+  const { size, viewport } = bounds
   const topLeft = toTopLeft(offset, size, viewport)
   const clamped = {
     x: clamp(topLeft.x, 0, Math.max(0, viewport.width - size.width)),
-    y: clamp(topLeft.y, 0, Math.max(0, viewport.height - headerHeight)),
+    y: clamp(topLeft.y, 0, Math.max(0, viewport.height - size.height)),
   }
   return toOffset(clamped, size, viewport)
 }
@@ -92,7 +86,6 @@ export type Resize = {
   direction: ResizeDirection
   delta: Position
   viewport: Size
-  headerHeight: number
   minSize: Size
   maxSize: Size
 }
@@ -102,7 +95,7 @@ export type Resize = {
  * top-left coordinates and converting back yields the translate that pins the far edge.
  */
 export function resizeRect(resize: Resize): Rect {
-  const { start, direction, delta, viewport, headerHeight, minSize, maxSize } = resize
+  const { start, direction, delta, viewport, minSize, maxSize } = resize
   const topLeft = toTopLeft(start, start, viewport)
   const horizontal = resizeAxis({
     start: topLeft.x,
@@ -124,5 +117,5 @@ export function resizeRect(resize: Resize): Rect {
   })
   const size = { width: horizontal.length, height: vertical.length }
   const offset = toOffset({ x: horizontal.start, y: vertical.start }, size, viewport)
-  return { ...clampPosition(offset, { size, viewport, headerHeight }), ...size }
+  return { ...clampPosition(offset, { size, viewport }), ...size }
 }

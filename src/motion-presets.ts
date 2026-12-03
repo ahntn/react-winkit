@@ -1,8 +1,6 @@
 const FADE_SECONDS = 0.15
 const ENTER_SCALE = 0.96
 
-export const SNAP_BACK = { type: 'spring', duration: 0.35, bounce: 0.25 } as const
-
 /** With reduced motion nothing scales or fades; the window appears and disappears. */
 export function getPresence(isReducedMotion: boolean | null, hasScale: boolean) {
   const hidden =

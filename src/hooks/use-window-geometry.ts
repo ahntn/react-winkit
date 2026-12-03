@@ -10,13 +10,10 @@ import { useViewportResize } from './use-viewport-resize'
  * Geometry lives in motion values, which write to the DOM without re-rendering React.
  * A controlled prop is simply copied into them whenever it changes.
  */
-export function useWindowGeometry(props: GeometryProps, isSheet: boolean) {
+export function useWindowGeometry(props: GeometryProps, isFixed: boolean) {
   const { position, size } = props
   const values = useGeometryValues(props)
   const windowRef = useRef<HTMLDivElement>(null)
-  const headerRef = useRef<HTMLElement>(null)
-
-  const getHeaderHeight = () => headerRef.current?.offsetHeight ?? 0
 
   const measure = (): Rect => {
     // An explicit size is read from the values, which are ahead of the DOM by a frame.
@@ -30,7 +27,7 @@ export function useWindowGeometry(props: GeometryProps, isSheet: boolean) {
     const fitted = explicit && fitSize(explicit, viewport)
     const { width, height } = fitted ?? measure()
     const shownSize = { width, height }
-    const bounds = { size: shownSize, viewport, headerHeight: getHeaderHeight() }
+    const bounds = { size: shownSize, viewport }
     const shown = clampPosition(offset, bounds)
     values.write(shown, fitted)
     return { ...shown, ...shownSize }
@@ -38,17 +35,17 @@ export function useWindowGeometry(props: GeometryProps, isSheet: boolean) {
 
   // Runs on mount too, which rescues a stored position that is now off screen.
   useLayoutEffect(() => {
-    // A sheet fills the screen; measuring it would corrupt the stored window geometry.
-    if (isSheet) {
+    // A sheet or maximized window fills the screen; measuring it would corrupt the stored window geometry.
+    if (isFixed) {
       return
     }
     show(position ?? values.getOffset(), size === undefined ? values.readSize() : size)
     // Depend on the numbers, so an inline `position={{ x, y }}` does not re-run this.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [position?.x, position?.y, size?.width, size?.height, size === null, isSheet])
+  }, [position?.x, position?.y, size?.width, size?.height, size === null, isFixed])
 
   useViewportResize(() => {
-    if (isSheet) {
+    if (isFixed) {
       return
     }
     const before = measure()
@@ -58,18 +55,8 @@ export function useWindowGeometry(props: GeometryProps, isSheet: boolean) {
     }
   })
 
-  const { style, commit, stretch, settle } = values
-  return {
-    style,
-    windowRef,
-    headerRef,
-    measure,
-    commit,
-    stretch,
-    settle,
-    getViewport,
-    getHeaderHeight,
-  }
+  const { style, commit } = values
+  return { style, windowRef, measure, commit, getViewport }
 }
 
 export type WindowGeometry = ReturnType<typeof useWindowGeometry>

@@ -10,9 +10,11 @@
   share the same limits (`src/hooks/geometry-transforms.ts`).
 - **`AnimatePresence` owns mounting**, so `Modal` keeps the open flag itself and passes
   `forceMount` to Radix.
-- **Snap-back is for uncontrolled position only.** A controlled parent decides what shows.
-  Callbacks always report the clamped rect, never the stretched one.
-- **Reduced motion** removes fades, scaling and the drag overshoot.
+- **A drag stops hard at the screen edge.** The whole window stays on screen. An earlier
+  overshoot and snap-back was removed, because a window should not leave its container.
+- **Reduced motion** removes fades and scaling.
+- **Maximize is CSS over the same element**, like the sheet, so restore needs no saved copy
+  of the position and size.
 - **The sheet is CSS over the same element**, so window geometry survives a rotation.
 - **Layout size comes from the computed style.** `getBoundingClientRect` includes the enter
   scale, and `offsetWidth` rounds, which wrapped text once the size was fixed.

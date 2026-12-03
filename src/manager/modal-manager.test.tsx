@@ -95,6 +95,8 @@ describe('three stacked modals', () => {
 })
 
 describe('windows', () => {
+  afterEach(() => vi.restoreAllMocks())
+
   const openWindows = () => {
     const view = renderManager()
     void view.open({ name: 'First', isModal: false })
@@ -105,6 +107,28 @@ describe('windows', () => {
   it('does not lock scroll', () => {
     openWindows()
     expect(isScrollLocked()).toBe(false)
+  })
+
+  it('opens each window offset from the others', async () => {
+    // jsdom has no layout; without a viewport every offset is clamped to zero.
+    vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(1000)
+    vi.spyOn(document.documentElement, 'clientHeight', 'get').mockReturnValue(800)
+    openWindows()
+    await waitFor(() =>
+      expect(queryDialog('Second')?.style.transform).toBe(
+        'translateX(32px) translateY(32px)',
+      ),
+    )
+    expect(queryDialog('First')?.style.transform).toBe('none')
+  })
+
+  it('keeps every window open when another window or the page is clicked', async () => {
+    const { user } = openWindows()
+    await user.click(screen.getByRole('heading', { name: 'First' }))
+    await user.click(screen.getByRole('heading', { name: 'Second' }))
+    await user.click(screen.getByRole('main'))
+    expect(queryDialog('First')).not.toBeNull()
+    expect(queryDialog('Second')).not.toBeNull()
   })
 
   it('brings a clicked window to the front', async () => {

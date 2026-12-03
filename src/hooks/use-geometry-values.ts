@@ -1,8 +1,7 @@
-import { animate, useMotionValue } from 'motion/react'
+import { useMotionValue } from 'motion/react'
 
-import { rubberBand, type Position, type Rect, type Size } from '../geometry'
+import type { Position, Rect, Size } from '../geometry'
 import type { GeometryProps } from '../modal-props'
-import { SNAP_BACK } from '../motion-presets'
 
 const AUTO = 'auto'
 const CENTRED: Position = { x: 0, y: 0 }
@@ -45,28 +44,7 @@ export function useGeometryValues(props: GeometryProps) {
     }
   }
 
-  /** While dragging past an edge, follow the pointer a little. Uncontrolled only. */
-  const stretch = (raw: Position, clamped: Position) => {
-    if (position === undefined) {
-      x.set(rubberBand(raw.x, clamped.x))
-      y.set(rubberBand(raw.y, clamped.y))
-    }
-  }
-
-  /** Springs back from a stretch to the reported position. */
-  const settle = (target: Position) => {
-    if (position !== undefined) {
-      return
-    }
-    if (x.get() !== target.x) {
-      animate(x, target.x, SNAP_BACK)
-    }
-    if (y.get() !== target.y) {
-      animate(y, target.y, SNAP_BACK)
-    }
-  }
-
   const getOffset = (): Position => ({ x: x.get(), y: y.get() })
   const style = { x, y, width, height }
-  return { style, getOffset, readSize, write, commit, stretch, settle }
+  return { style, getOffset, readSize, write, commit }
 }

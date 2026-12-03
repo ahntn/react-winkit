@@ -181,8 +181,9 @@
   }
 }
 
-/* Small screens. !important beats the inline geometry that motion writes. */
-.mk-modal[data-sheet] {
+/* Small screens and maximized windows. !important beats the inline geometry that motion writes. */
+.mk-modal[data-sheet],
+.mk-modal[data-maximized] {
   width: 100% !important;
   height: 100% !important;
   transform: none !important;
@@ -191,7 +192,8 @@
   border: 0;
   border-radius: 0;
 }
-.mk-modal[data-sheet] .mk-header {
+.mk-modal[data-sheet] .mk-header,
+.mk-modal[data-maximized] .mk-header {
   cursor: auto;
   touch-action: auto;
 }

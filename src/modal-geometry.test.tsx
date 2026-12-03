@@ -6,13 +6,12 @@ import { Modal, type ModalProps, type Position } from '.'
 
 // jsdom has no layout engine, so the following are faked on purpose:
 // - the viewport (documentElement.clientWidth / clientHeight) is VIEWPORT;
-// - offsetWidth/offsetHeight return the inline width/height, else AUTO_SIZE, and
-//   HEADER_HEIGHT for the header. The code never reads left/top;
+// - offsetWidth/offsetHeight return the inline width/height, else AUTO_SIZE. The code
+//   never reads left/top;
 // - setPointerCapture does not exist in jsdom and is stubbed.
 // These tests check the wiring. Real layout has to be checked in a browser.
 const VIEWPORT = { width: 1000, height: 800 }
 const AUTO_SIZE = { width: 400, height: 300 }
-const HEADER_HEIGHT = 40
 
 const setViewport = (width: number, height: number) => {
   const root = document.documentElement
@@ -31,9 +30,6 @@ beforeEach(() => {
   vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (
     this: HTMLElement,
   ) {
-    if (this.tagName === 'HEADER') {
-      return HEADER_HEIGHT
-    }
     return parseFloat(this.style.height) || AUTO_SIZE.height
   })
 })
@@ -119,10 +115,12 @@ describe('drag', () => {
     expect(onChange).not.toHaveBeenCalled()
   })
 
-  it('keeps the header inside the viewport', async () => {
+  it('stops at the viewport edge while dragging', async () => {
     const onChange = renderModal()
     await drag(getTitle(), 5000, 5000)
-    expect(onChange).toHaveBeenLastCalledWith({ x: 300, y: 510, ...AUTO_SIZE }, 'end')
+    expect(onChange).toHaveBeenLastCalledWith({ x: 300, y: 250, ...AUTO_SIZE }, 'end')
+    // No overshoot: what is drawn is what is reported.
+    await expectStyle(translate(300, 250))
   })
 
   it('ends on pointercancel and ignores later moves', () => {
@@ -158,6 +156,36 @@ describe('resize', () => {
     expect(onChange.mock.lastCall?.[0]).toMatchObject({ width: 450, height: 350 })
     await drag(getHandle('se'), -900, -900)
     expect(onChange.mock.lastCall?.[0]).toMatchObject({ width: 300, height: 200 })
+  })
+})
+
+describe('maximize', () => {
+  it('is not offered unless asked for', () => {
+    renderModal()
+    expect(screen.queryByRole('button', { name: 'Maximize' })).toBeNull()
+  })
+
+  it('fills the screen, then restores the previous geometry', async () => {
+    const user = userEvent.setup()
+    const onChange = renderModal({
+      canMaximize: true,
+      defaultPosition: { x: 10, y: 15 },
+      defaultSize: { width: 320, height: 240 },
+    })
+    await user.click(screen.getByRole('button', { name: 'Maximize' }))
+    expect(screen.getByRole('dialog')).toHaveAttribute('data-maximized')
+    expect(screen.queryByRole('button', { name: 'Move or resize' })).toBeNull()
+
+    await user.click(screen.getByRole('button', { name: 'Restore size' }))
+    expect(screen.getByRole('dialog')).not.toHaveAttribute('data-maximized')
+    await expectStyle({ ...translate(10, 15), width: '320px', height: '240px' })
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('toggles on a double-click of the title bar', async () => {
+    renderModal({ canMaximize: true })
+    await userEvent.setup().dblClick(getTitle())
+    expect(screen.getByRole('dialog')).toHaveAttribute('data-maximized')
   })
 })
 
