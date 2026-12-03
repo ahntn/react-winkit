@@ -118,6 +118,16 @@ Design decisions are in [`docs/adr/`](docs/adr).
 pnpm install
 ```
 
+Story tests run in a real browser, so install it once:
+
+```bash
+pnpm exec playwright install chromium
+```
+
+```bash
+pnpm storybook
+```
+
 ```bash
 pnpm verify
 ```
