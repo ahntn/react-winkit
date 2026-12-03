@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "storybook-static/assets/Color-P2DH5WMN-vM2cBSwL.js"
+        ],
+        "createdAt": "2026-12-03T10:26:51.627Z",
+        "reason": "agent: generated, gitignored Storybook build output (third-party bundle), not project source"
+      }
+    ]
+  }
+}
