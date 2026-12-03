@@ -1,0 +1,92 @@
+/* Drafting sheet look for the stories and docs. Not part of the published package. */
+body {
+  font-family: Barlow, 'Helvetica Neue', sans-serif;
+  color: #10263f;
+}
+::selection {
+  background: #c5d9ee;
+}
+.sbdocs.sbdocs-wrapper {
+  background: #eef3f6;
+}
+/* The sheet frame. */
+.sbdocs.sbdocs-content {
+  max-width: 46rem;
+}
+.sbdocs-content :is(h1, h2, h3) {
+  font-family: 'Barlow Semi Condensed', Barlow, sans-serif;
+  text-wrap: balance;
+}
+.sbdocs-content h1 {
+  font-size: 3.5rem;
+  line-height: 1.05;
+}
+.sbdocs-content h2 {
+  margin-top: 2.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid #14477a;
+}
+.sbdocs-content p,
+.sbdocs-content li {
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 68ch;
+}
+.sbdocs-preview {
+  border: 1.5px solid #14477a;
+  border-radius: 2px;
+  box-shadow: none;
+}
+button:not([class]) {
+  font: inherit;
+  padding: 0.4rem 0.9rem;
+  color: #10263f;
+  background: #ffffff;
+  border: 1.5px solid #14477a;
+  border-radius: 2px;
+  cursor: pointer;
+}
+button:not([class]):hover {
+  background: #dde8f2;
+}
+button:not([class]):focus-visible {
+  outline: 2px solid #1d5fd0;
+  outline-offset: 2px;
+}
+
+/* Title block: the measured position and size of the example window. */
+.title-block {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 24rem;
+  margin: 1rem 0 0;
+  border: 1.5px solid #14477a;
+  font-variant-numeric: tabular-nums;
+}
+.title-block div {
+  padding: 0.4rem 0.6rem;
+}
+.title-block div + div {
+  border-left: 1px solid #14477a;
+}
+.title-block dt {
+  font-size: 0.875rem;
+  color: #43566e;
+}
+.title-block dd {
+  margin: 0;
+  color: #9c3a17; /* rust is reserved for measurements */
+  font-weight: 600;
+}
+
+@media (max-width: 30rem) {
+  .title-block {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .title-block div:nth-child(odd) {
+    border-left: 0;
+  }
+  .title-block div:nth-child(n + 3) {
+    border-top: 1px solid #14477a;
+  }
+}

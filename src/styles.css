@@ -1,13 +1,13 @@
 /* modal-kit base styles. Theme by overriding the --mk-* variables. */
 :root {
   --mk-surface: #ffffff;
-  --mk-text: #14181f;
-  --mk-text-muted: #596273;
-  --mk-border: #d5dae3;
-  --mk-focus: #2f5bea;
-  --mk-backdrop: rgb(10 14 22 / 0.5);
-  --mk-radius: 10px;
-  --mk-shadow: 0 12px 40px rgb(10 14 22 / 0.25);
+  --mk-text: #10263f;
+  --mk-text-muted: #43566e;
+  --mk-border: #7d96b0;
+  --mk-focus: #1d5fd0;
+  --mk-backdrop: rgb(16 38 63 / 0.45);
+  --mk-radius: 2px;
+  --mk-shadow: 0 8px 24px rgb(16 38 63 / 0.18);
   --mk-z: 1000;
 }
 
@@ -88,7 +88,7 @@
   font-size: 1.25rem;
   line-height: 1;
   padding: 0.25rem 0.5rem;
-  border-radius: 6px;
+  border-radius: var(--mk-radius);
   cursor: pointer;
 }
 .mk-description {

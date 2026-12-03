@@ -1,0 +1,38 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+
+import * as ExampleStories from './introduction.stories'
+
+<Meta title="Introduction" />
+
+# modal-kit
+
+A React modal that behaves like a window: drag it, resize it, stack several, and await the result of
+each one. This is a portfolio project.
+
+## Move and resize
+
+Drag a window by its header, or resize it from any edge or corner. The same operations work from the
+keyboard through the "Move or resize" button: arrow keys move, and Shift with an arrow key resizes.
+
+```tsx
+<Modal title="Rename file" isOpen={isOpen} onOpenChange={setIsOpen}>
+  …
+</Modal>
+```
+
+<Canvas of={ExampleStories.Measured} />
+
+## Await a result
+
+```tsx
+const result = await open(RenameFile, { name })
+if (result.status === 'closed') {
+  save(result.value)
+}
+```
+
+## Limits
+
+- Not tested with touch on a real device.
+- Position and size changes are not announced to screen readers.
+- Windows opened together are not cascaded.
