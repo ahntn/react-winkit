@@ -1,0 +1,85 @@
+/* modal-kit base styles. Theme by overriding the --mk-* variables. */
+:root {
+  --mk-surface: #ffffff;
+  --mk-text: #14181f;
+  --mk-text-muted: #596273;
+  --mk-border: #d5dae3;
+  --mk-focus: #2f5bea;
+  --mk-backdrop: rgb(10 14 22 / 0.5);
+  --mk-radius: 10px;
+  --mk-shadow: 0 12px 40px rgb(10 14 22 / 0.25);
+  --mk-z: 1000;
+}
+
+.mk-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--mk-backdrop);
+  z-index: var(--mk-z);
+}
+.mk-backdrop--passive {
+  pointer-events: none;
+}
+
+/* Full-viewport flex wrapper: the modal is centred and sizes to its content. */
+.mk-viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: var(--mk-z);
+}
+
+.mk-modal {
+  pointer-events: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem);
+  background: var(--mk-surface);
+  color: var(--mk-text);
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-radius);
+  box-shadow: var(--mk-shadow);
+}
+.mk-modal:focus-visible,
+.mk-close:focus-visible {
+  outline: 2px solid var(--mk-focus);
+  outline-offset: 2px;
+}
+
+.mk-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--mk-border);
+}
+.mk-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.mk-close {
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.mk-description {
+  margin: 0;
+  padding: 0.75rem 1rem 0;
+  color: var(--mk-text-muted);
+}
+.mk-body {
+  padding: 1rem;
+  overflow: auto;
+}
