@@ -7,7 +7,7 @@ type DismissRules = {
 }
 
 /** When Escape or an outside interaction may close this window. */
-export function getDismissHandlers(rules: DismissRules) {
+export const getDismissHandlers = (rules: DismissRules) => {
   const { isModal, shouldCloseOnEscape, managed } = rules
 
   return {

@@ -4,11 +4,11 @@ import { useState } from 'react'
  * The open flag has to be readable here: AnimatePresence needs to see the content leave
  * the tree, so Radix cannot keep this state to itself.
  */
-export function useOpenState(
+export const useOpenState = (
   isOpen: boolean | undefined,
   isDefaultOpen: boolean | undefined,
   onOpenChange: ((isOpen: boolean) => void) | undefined,
-) {
+) => {
   const [isUncontrolledOpen, setIsUncontrolledOpen] = useState(isDefaultOpen ?? false)
 
   const setIsOpen = (next: boolean) => {

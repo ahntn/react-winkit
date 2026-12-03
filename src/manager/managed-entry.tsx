@@ -9,7 +9,7 @@ type ManagedEntryProps = {
   entry: StoreEntry<ManagedContent>
 }
 
-export function ManagedEntry(props: ManagedEntryProps) {
+export const ManagedEntry = (props: ManagedEntryProps) => {
   const { store, entry } = props
   const { id, status, layer, slot, content } = entry
 

@@ -5,7 +5,7 @@ import type { ModalProps } from '../modal-props'
 import { useOpenState } from './use-open-state'
 
 /** Open state for a standalone or managed modal. */
-export function useModalState(props: ModalProps) {
+export const useModalState = (props: ModalProps) => {
   const { isOpen, isDefaultOpen, onOpenChange } = props
   const { isModal = true, shouldCloseOnEscape = true } = props
   // Inside <ModalProvider> the manager owns the open state.

@@ -22,7 +22,7 @@ type ModalWindowProps = {
  * Mounted only while open, so uncontrolled geometry starts fresh on every open and the
  * window resize listener exists only while there is a window.
  */
-export function ModalWindow(props: ModalWindowProps) {
+export const ModalWindow = (props: ModalWindowProps) => {
   const { modalProps, focusHandlers, closeRef } = props
   const { title, description, children } = modalProps
   const { isModal = true, shouldCloseOnEscape = true } = modalProps

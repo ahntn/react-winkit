@@ -30,7 +30,7 @@ type StackRecord<Content> = EntryOptions & {
  * The entries and their order, with change notification. `records` keeps mount order so
  * React never moves a window; `order` is the visual back-to-front order.
  */
-export function createRecords<Content>() {
+export const createRecords = <Content>() => {
   const records = new Map<number, StackRecord<Content>>()
   const listeners = new Set<() => void>()
   let order: number[] = []

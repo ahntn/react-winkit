@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 
 /** Calls the latest `onResize` without re-subscribing on every render. */
-export function useViewportResize(onResize: () => void) {
+export const useViewportResize = (onResize: () => void) => {
   const handlerRef = useRef(onResize)
   useLayoutEffect(() => {
     handlerRef.current = onResize

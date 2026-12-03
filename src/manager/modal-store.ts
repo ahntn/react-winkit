@@ -9,7 +9,7 @@ export type { StoreEntry } from './modal-records'
  * Stack rules: a new entry goes on top; a modal entry never moves, and nothing moves
  * across it, because it blocks everything underneath.
  */
-export function createModalStore<Content>() {
+export const createModalStore = <Content>() => {
   const stack = createRecords<Content>()
   const { records, emit } = stack
   let nextId = 1
@@ -79,7 +79,11 @@ function createStackCommands<Content>(
 
   /** Only the front entry hears Escape; if it ignores it, nothing behind closes. */
   const escape = () => {
-    const front = records.get(getFrontId() ?? 0)
+    const frontId = getFrontId()
+    if (frontId === undefined) {
+      return
+    }
+    const front = records.get(frontId)
     if (front?.shouldCloseOnEscape) {
       send(front.id, { type: 'DISMISS' })
     }

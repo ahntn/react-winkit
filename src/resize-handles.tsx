@@ -8,7 +8,7 @@ type ResizeHandlesProps = {
   getHandlers: (direction: ResizeDirection) => DOMAttributes<HTMLDivElement>
 }
 
-export function ResizeHandles(props: ResizeHandlesProps) {
+export const ResizeHandles = (props: ResizeHandlesProps) => {
   const { getHandlers } = props
 
   // Pointer-only, so hidden from assistive tech. Keyboard resizing is milestone 3.

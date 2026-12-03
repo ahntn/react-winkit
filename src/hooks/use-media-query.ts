@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react'
 const canMatch = () =>
   typeof window !== 'undefined' && typeof window.matchMedia === 'function'
 
-export function useMediaQuery(query: string) {
+export const useMediaQuery = (query: string) => {
   const subscribe = (onChange: () => void) => {
     if (!canMatch()) {
       return () => {}

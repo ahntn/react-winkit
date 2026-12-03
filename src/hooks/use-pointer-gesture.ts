@@ -14,7 +14,7 @@ type ActiveGesture = GestureSession & { pointerId: number; origin: Position }
  * Pointer capture keeps events coming to the handle even when the pointer leaves it or
  * the window, so no document-level listeners are needed.
  */
-export function usePointerGesture() {
+export const usePointerGesture = () => {
   const activeRef = useRef<ActiveGesture | null>(null)
 
   const finish = (event: PointerEvent) => {

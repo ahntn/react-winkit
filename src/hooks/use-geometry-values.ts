@@ -7,7 +7,7 @@ const AUTO = 'auto'
 const CENTRED: Position = { x: 0, y: 0 }
 
 /** The four motion values behind a window, and the ways a user's input changes them. */
-export function useGeometryValues(props: GeometryProps) {
+export const useGeometryValues = (props: GeometryProps) => {
   const { position, defaultPosition = CENTRED, size, defaultSize } = props
   const initialSize = size === undefined ? defaultSize : size
   const x = useMotionValue((position ?? defaultPosition).x)

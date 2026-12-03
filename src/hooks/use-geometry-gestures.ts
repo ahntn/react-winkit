@@ -9,7 +9,7 @@ import type { WindowGeometry } from './use-window-geometry'
 // Pressing these inside the header must act on them, not start a drag.
 const INTERACTIVE = 'button, a, input, select, textarea, label'
 
-export function useGeometryGestures(geometry: WindowGeometry, props: GeometryProps) {
+export const useGeometryGestures = (geometry: WindowGeometry, props: GeometryProps) => {
   const bind = usePointerGesture()
   const transforms = createTransforms(geometry, props)
 

@@ -12,7 +12,7 @@ type ModalHeaderProps = {
   keyboardHandlers: DOMAttributes<HTMLButtonElement> | undefined
 }
 
-export function ModalHeader(props: ModalHeaderProps) {
+export const ModalHeader = (props: ModalHeaderProps) => {
   const { title, closeRef, dragHandlers, keyboardHandlers } = props
   const { isMaximized, toggleMaximize } = props
   const hintId = useId()

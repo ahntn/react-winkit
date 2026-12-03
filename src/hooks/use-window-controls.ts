@@ -9,7 +9,7 @@ import { useWindowGeometry } from './use-window-geometry'
 const DEFAULT_SHEET_BREAKPOINT = 640
 
 /** Everything about where a window is and how the user moves it. */
-export function useWindowControls(props: ModalProps) {
+export const useWindowControls = (props: ModalProps) => {
   const { sheetBreakpoint = DEFAULT_SHEET_BREAKPOINT } = props
   // "Below the breakpoint": 640 means 639px and narrower. 0 never matches.
   const isSheet = useMediaQuery(`(max-width: ${sheetBreakpoint - 1}px)`)

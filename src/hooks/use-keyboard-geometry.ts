@@ -18,7 +18,7 @@ const ARROWS: Record<string, Position> = {
  * Arrows move; Shift+arrows move the right or bottom edge. Each key repeat reports
  * `move` or `resize`, and releasing the key (or leaving the button) reports `end`.
  */
-export function useKeyboardGeometry(geometry: WindowGeometry, props: GeometryProps) {
+export const useKeyboardGeometry = (geometry: WindowGeometry, props: GeometryProps) => {
   const lastRef = useRef<Rect | null>(null)
   const transforms = createTransforms(geometry, props)
 

@@ -16,7 +16,7 @@ const getFocused = () => {
   return active instanceof HTMLElement && active !== document.body ? active : null
 }
 
-export function createModals(store: ModalStore): Modals {
+export const createModals = (store: ModalStore): Modals => {
   const open: Modals['open'] = (component, props, options) => {
     // If this opener disappears, fall back to wherever the window below came from.
     const below = store.getSnapshot().find((entry) => entry.id === store.getFrontId())

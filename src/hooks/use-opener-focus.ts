@@ -5,11 +5,11 @@ import { useRef, type RefObject } from 'react'
  * (and later from the manager), so we remember whatever had focus when the dialog
  * opened and put focus back there ourselves.
  */
-export function useOpenerFocus(
+export const useOpenerFocus = (
   initialFocus: RefObject<HTMLElement | null> | undefined,
   fallbackFocus: RefObject<HTMLElement | null>,
   preferredOpeners: HTMLElement[] = [],
-) {
+) => {
   const openerRef = useRef<HTMLElement | null>(null)
 
   const onOpenAutoFocus = (event: Event) => {

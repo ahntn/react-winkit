@@ -10,7 +10,7 @@ type ModalBackdropProps = {
   layer: number | undefined
 }
 
-export function ModalBackdrop(props: ModalBackdropProps) {
+export const ModalBackdrop = (props: ModalBackdropProps) => {
   const { isModal, hasBackdrop, layer } = props
   const presence = getPresence(useReducedMotion(), false)
   const style = getLayerStyle(layer)

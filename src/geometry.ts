@@ -16,21 +16,21 @@ const clamp = (value: number, min: number, max: number) =>
 
 const largestSide = (viewportSide: number) => viewportSide - 2 * VIEWPORT_MARGIN
 
-export function fitSize(size: Size, viewport: Size): Size {
+export const fitSize = (size: Size, viewport: Size): Size => {
   return {
     width: Math.min(size.width, largestSide(viewport.width)),
     height: Math.min(size.height, largestSide(viewport.height)),
   }
 }
 
-export function toTopLeft(offset: Position, size: Size, viewport: Size): Position {
+export const toTopLeft = (offset: Position, size: Size, viewport: Size): Position => {
   return {
     x: (viewport.width - size.width) / 2 + offset.x,
     y: (viewport.height - size.height) / 2 + offset.y,
   }
 }
 
-export function toOffset(topLeft: Position, size: Size, viewport: Size): Position {
+export const toOffset = (topLeft: Position, size: Size, viewport: Size): Position => {
   return {
     x: topLeft.x - (viewport.width - size.width) / 2,
     y: topLeft.y - (viewport.height - size.height) / 2,
@@ -40,7 +40,7 @@ export function toOffset(topLeft: Position, size: Size, viewport: Size): Positio
 type Bounds = { size: Size; viewport: Size }
 
 /** Keeps the whole window on screen. One larger than the screen is pinned top-left. */
-export function clampPosition(offset: Position, bounds: Bounds): Position {
+export const clampPosition = (offset: Position, bounds: Bounds): Position => {
   const { size, viewport } = bounds
   const topLeft = toTopLeft(offset, size, viewport)
   const clamped = {
@@ -94,7 +94,7 @@ export type Resize = {
  * The box is centred, so growing it by d moves both edges out by d / 2. Working in
  * top-left coordinates and converting back yields the translate that pins the far edge.
  */
-export function resizeRect(resize: Resize): Rect {
+export const resizeRect = (resize: Resize): Rect => {
   const { start, direction, delta, viewport, minSize, maxSize } = resize
   const topLeft = toTopLeft(start, start, viewport)
   const horizontal = resizeAxis({

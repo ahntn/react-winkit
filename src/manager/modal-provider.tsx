@@ -9,7 +9,7 @@ type ModalProviderProps = {
   children: ReactNode
 }
 
-export function ModalProvider(props: ModalProviderProps) {
+export const ModalProvider = (props: ModalProviderProps) => {
   const { children } = props
   const [store] = useState(() => createModalStore<ManagedContent>())
   const [modals] = useState(() => createModals(store))

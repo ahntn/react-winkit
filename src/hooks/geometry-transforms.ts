@@ -12,7 +12,7 @@ const DEFAULT_MIN_SIZE = { width: 240, height: 160 }
 const DEFAULT_MAX_SIZE = { width: Infinity, height: Infinity }
 
 /** The rules for a user's move or resize, shared by pointer and keyboard input. */
-export function createTransforms(geometry: WindowGeometry, props: GeometryProps) {
+export const createTransforms = (geometry: WindowGeometry, props: GeometryProps) => {
   const { minSize = DEFAULT_MIN_SIZE, maxSize = DEFAULT_MAX_SIZE } = props
   const getScreen = () => ({ viewport: geometry.getViewport() })
 

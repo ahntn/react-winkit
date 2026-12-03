@@ -2,7 +2,7 @@ const FADE_SECONDS = 0.15
 const ENTER_SCALE = 0.96
 
 /** With reduced motion nothing scales or fades; the window appears and disappears. */
-export function getPresence(isReducedMotion: boolean | null, hasScale: boolean) {
+export const getPresence = (isReducedMotion: boolean | null, hasScale: boolean) => {
   const hidden =
     hasScale && !isReducedMotion ? { opacity: 0, scale: ENTER_SCALE } : { opacity: 0 }
   return {

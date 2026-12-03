@@ -9,7 +9,7 @@ import { ModalBackdrop } from './modal-backdrop'
 import type { ModalProps } from './modal-props'
 import { ModalWindow } from './modal-window'
 
-export function Modal(props: ModalProps) {
+export const Modal = (props: ModalProps) => {
   const { isModal = true, hasBackdrop = isModal, initialFocus } = props
   const { managed, isShown, setIsShown } = useModalState(props)
   const closeRef = useRef<HTMLButtonElement>(null)

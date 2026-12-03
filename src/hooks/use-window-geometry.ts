@@ -10,7 +10,7 @@ import { useViewportResize } from './use-viewport-resize'
  * Geometry lives in motion values, which write to the DOM without re-rendering React.
  * A controlled prop is simply copied into them whenever it changes.
  */
-export function useWindowGeometry(props: GeometryProps, isFixed: boolean) {
+export const useWindowGeometry = (props: GeometryProps, isFixed: boolean) => {
   const { position, size } = props
   const values = useGeometryValues(props)
   const windowRef = useRef<HTMLDivElement>(null)
