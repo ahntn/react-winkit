@@ -4,7 +4,7 @@
 > Any number in this README is measured in this repository.
 
 An accessible React modal (draggable and resizable) plus a modal manager.
-Work in progress: milestone 3 of 5.
+Work in progress: milestone 4 of 5.
 
 ## Status
 
@@ -14,6 +14,9 @@ Work in progress: milestone 3 of 5.
 - Keyboard: focus "Move or resize", then arrows move and Shift+arrows resize. Escape closes.
 - Enter, exit and snap-back motion, respecting `prefers-reduced-motion`.
 - Below 640px (`sheetBreakpoint`): a full-screen sheet with moving and resizing off.
-- Manager: not built yet. Touch is not yet tested on a physical device.
+- Manager: `ModalProvider` and `useModals().open(Component, props)`, which resolves to
+  `{ status: 'closed', value }` or `{ status: 'dismissed' }`. Stacking, bring-to-front,
+  Escape and focus return.
+- Touch is not yet tested on a physical device.
 
 See `docs/adr/` for design decisions.
