@@ -10,6 +10,7 @@ type ModalEvent =
  * decided, so a second CLOSE or DISMISS is ignored.
  */
 export const modalMachine = setup({
+  // XState v5 declares types with empty-object casts; the values are never read.
   types: {
     context: {} as { result: ModalResult<unknown> },
     events: {} as ModalEvent,
@@ -23,7 +24,10 @@ export const modalMachine = setup({
         CLOSE: {
           target: 'closing',
           actions: assign({
-            result: ({ event }) => ({ status: 'closed', value: event.value }),
+            result: (args) => {
+              const { event } = args
+              return { status: 'closed' as const, value: event.value }
+            },
           }),
         },
         DISMISS: { target: 'closing' },

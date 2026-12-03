@@ -1,87 +1,65 @@
-import { createActor, type ActorRefFrom } from 'xstate'
+import { createRecords, type EntryOptions, type ModalEvent } from './modal-records'
+import { raise } from './stack-order'
 
-import { modalMachine } from './modal.machine'
-import type { ModalResult } from './types'
-
-export type StoreEntry<Content> = {
-  id: number
-  content: Content
-  status: 'open' | 'closing'
-  isModal: boolean
-  /** Position in the stack, 0 at the back. */
-  layer: number
-}
-
-type EntryOptions = { isModal: boolean; shouldCloseOnEscape: boolean }
-
-type StackRecord<Content> = {
-  id: number
-  content: Content
-  isModal: boolean
-  shouldCloseOnEscape: boolean
-  actor: ActorRefFrom<typeof modalMachine>
-  resolve: (result: ModalResult<unknown>) => void
-}
+export type { StoreEntry } from './modal-records'
 
 /**
- * The stack, free of React and the DOM. `records` keeps mount order so React never moves
- * a window; `order` is the visual back-to-front order.
+ * The stack, free of React and the DOM.
  *
  * Stack rules: a new entry goes on top; a modal entry never moves, and nothing moves
  * across it, because it blocks everything underneath.
  */
 export function createModalStore<Content>() {
-  const records = new Map<number, StackRecord<Content>>()
-  let order: number[] = []
-  let snapshot: StoreEntry<Content>[] = []
+  const stack = createRecords<Content>()
+  const { records, emit } = stack
   let nextId = 1
-  const listeners = new Set<() => void>()
-
-  const emit = () => {
-    snapshot = [...records.values()].map((record) => ({
-      id: record.id,
-      content: record.content,
-      isModal: record.isModal,
-      status: record.actor.getSnapshot().matches('open') ? 'open' : 'closing',
-      layer: order.indexOf(record.id),
-    }))
-    listeners.forEach((listener) => listener())
-  }
-
-  const remove = (record: StackRecord<Content>) => {
-    records.delete(record.id)
-    order = order.filter((id) => id !== record.id)
-    record.actor.stop()
-  }
 
   const open = (content: Content) => {
     const id = nextId++
-    const actor = createActor(modalMachine).start()
-    const result = new Promise<ModalResult<unknown>>((resolve) => {
-      const defaults = { isModal: true, shouldCloseOnEscape: true }
-      records.set(id, { id, content, ...defaults, actor, resolve })
-    })
-    order = [...order, id]
+    const result = stack.add(id, content)
     emit()
     return { id, result }
   }
 
-  const send = (
-    id: number,
-    event: Parameters<ActorRefFrom<typeof modalMachine>['send']>[0],
-  ) => {
+  const send = (id: number, event: ModalEvent) => {
     const record = records.get(id)
     if (!record) {
       return
     }
     record.actor.send(event)
-    const state = record.actor.getSnapshot()
-    if (state.matches('closed')) {
-      remove(record)
-      record.resolve(state.context.result)
+    if (record.actor.getSnapshot().matches('closed')) {
+      stack.settle(record)
     }
     emit()
   }
+
+  const bringToFront = (id: number) => {
+    const order = stack.getOrder()
+    const next = raise(order, id, (other) => records.get(other)?.isModal === true)
+    if (next !== order) {
+      stack.setOrder(next)
+      emit()
+    }
+  }
+
+  return {
+    open,
+    close: (id: number, value: unknown) => send(id, { type: 'CLOSE', value }),
+    dismiss: (id: number) => send(id, { type: 'DISMISS' }),
+    exited: (id: number) => send(id, { type: 'EXITED' }),
+    bringToFront,
+    ...createStackCommands(stack, send),
+    subscribe: stack.subscribe,
+    getSnapshot: stack.getSnapshot,
+  }
+}
+
+/** Operations that look at the stack as a whole, plus per-entry settings. */
+function createStackCommands<Content>(
+  stack: ReturnType<typeof createRecords<Content>>,
+  send: (id: number, event: ModalEvent) => void,
+) {
+  const { records, emit } = stack
 
   /** What each <Modal> says about itself once it renders. */
   const configure = (id: number, options: EntryOptions) => {
@@ -96,27 +74,8 @@ export function createModalStore<Content>() {
     }
   }
 
-  const bringToFront = (id: number) => {
-    const from = order.indexOf(id)
-    if (from < 0 || records.get(id)?.isModal) {
-      return
-    }
-    const others = order.filter((other) => other !== id)
-    const barrier = others.findIndex(
-      (other, index) => index >= from && records.get(other)?.isModal,
-    )
-    const to = barrier < 0 ? others.length : barrier
-    if (to !== from) {
-      order = [...others.slice(0, to), id, ...others.slice(to)]
-      emit()
-    }
-  }
-
   /** The topmost entry that is still open. */
-  const getFrontId = () =>
-    [...order]
-      .reverse()
-      .find((id) => records.get(id)?.actor.getSnapshot().matches('open'))
+  const getFrontId = () => [...stack.getOrder()].reverse().find(stack.isOpen)
 
   /** Only the front entry hears Escape; if it ignores it, nothing behind closes. */
   const escape = () => {
@@ -136,32 +95,10 @@ export function createModalStore<Content>() {
     const pending = [...records.values()]
     pending.forEach((record) => {
       record.actor.send({ type: 'DISMISS' })
-      const { result } = record.actor.getSnapshot().context
-      remove(record)
-      record.resolve(result)
+      stack.settle(record)
     })
     emit()
   }
 
-  const subscribe = (listener: () => void) => {
-    listeners.add(listener)
-    return () => {
-      listeners.delete(listener)
-    }
-  }
-
-  return {
-    open,
-    close: (id: number, value: unknown) => send(id, { type: 'CLOSE', value }),
-    dismiss: (id: number) => send(id, { type: 'DISMISS' }),
-    exited: (id: number) => send(id, { type: 'EXITED' }),
-    configure,
-    bringToFront,
-    getFrontId,
-    escape,
-    dismissAll,
-    destroy,
-    subscribe,
-    getSnapshot: () => snapshot,
-  }
+  return { configure, getFrontId, escape, dismissAll, destroy }
 }

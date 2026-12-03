@@ -1,6 +1,6 @@
 import { useContext } from 'react'
 
-import { ModalsContext } from './modals-context'
+import { ModalsContext } from '../modals-context'
 
 export function useModals() {
   const modals = useContext(ModalsContext)
