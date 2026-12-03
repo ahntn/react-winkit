@@ -8,6 +8,7 @@ import { useRef, type RefObject } from 'react'
 export function useOpenerFocus(
   initialFocus: RefObject<HTMLElement | null> | undefined,
   fallbackFocus: RefObject<HTMLElement | null>,
+  preferredOpeners: HTMLElement[] = [],
 ) {
   const openerRef = useRef<HTMLElement | null>(null)
 
@@ -27,10 +28,17 @@ export function useOpenerFocus(
   const onCloseAutoFocus = (event: Event) => {
     // Preventing default stops Radix from focusing its (absent) trigger.
     event.preventDefault()
-    const opener = openerRef.current
+    const candidates = [...preferredOpeners, openerRef.current]
     openerRef.current = null
-    if (opener?.isConnected) {
-      opener.focus()
+    // Focus that already moved elsewhere (another window, the page) stays there.
+    const active = document.activeElement
+    const closing = event.target
+    const isElsewhere =
+      active !== null &&
+      active !== document.body &&
+      !(closing instanceof Node && closing.contains(active))
+    if (!isElsewhere) {
+      candidates.find((candidate) => candidate?.isConnected)?.focus()
     }
   }
 

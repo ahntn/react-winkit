@@ -118,6 +118,25 @@ describe('focus', () => {
     },
   )
 
+  it('leaves focus where the user moved it when a window closes', () => {
+    const page = (isOpen: boolean) => (
+      <>
+        <input aria-label="Page field" />
+        <Modal isOpen={isOpen} isModal={false} title="Window">
+          Body
+        </Modal>
+      </>
+    )
+    const { rerender } = render(page(true))
+    const field = screen.getByRole('textbox', { name: 'Page field' })
+    field.focus()
+    rerender(page(false))
+    return waitFor(() => {
+      expect(screen.queryByRole('dialog')).toBeNull()
+      expect(field).toHaveFocus()
+    })
+  })
+
   it('honours initialFocus', async () => {
     function WithInitial() {
       const ref = useRef<HTMLInputElement>(null)
