@@ -1,24 +1,19 @@
+import { useReducedMotion } from 'motion/react'
 import type { PointerEvent } from 'react'
 
-import {
-  clampPosition,
-  resizeRect,
-  type Position,
-  type Rect,
-  type ResizeDirection,
-} from '../geometry'
+import type { Position, Rect, ResizeDirection } from '../geometry'
 import type { GeometryProps } from '../modal-props'
+import { createTransforms } from './geometry-transforms'
 import { usePointerGesture, type GestureSession } from './use-pointer-gesture'
 import type { WindowGeometry } from './use-window-geometry'
 
-const DEFAULT_MIN_SIZE = { width: 240, height: 160 }
-const DEFAULT_MAX_SIZE = { width: Infinity, height: Infinity }
 // Pressing these inside the header must act on them, not start a drag.
 const INTERACTIVE = 'button, a, input, select, textarea, label'
 
 export function useGeometryGestures(geometry: WindowGeometry, props: GeometryProps) {
-  const { minSize = DEFAULT_MIN_SIZE, maxSize = DEFAULT_MAX_SIZE } = props
   const bind = usePointerGesture()
+  const isReducedMotion = useReducedMotion()
+  const transforms = createTransforms(geometry, props)
 
   const createSession = (
     phase: 'move' | 'resize',
@@ -34,12 +29,19 @@ export function useGeometryGestures(geometry: WindowGeometry, props: GeometryPro
         }
         last = toRect(start, delta)
         geometry.commit(last, phase === 'resize')
+        if (phase === 'move' && !isReducedMotion) {
+          geometry.stretch({ x: start.x + delta.x, y: start.y + delta.y }, last)
+        }
         props.onGeometryChange?.(last, phase)
       },
       end: () => {
-        if (last) {
-          props.onGeometryChange?.(last, 'end')
+        if (!last) {
+          return
         }
+        if (phase === 'move') {
+          geometry.settle(last)
+        }
+        props.onGeometryChange?.(last, 'end')
       },
     }
   }
@@ -48,29 +50,13 @@ export function useGeometryGestures(geometry: WindowGeometry, props: GeometryPro
     if (event.target instanceof Element && event.target.closest(INTERACTIVE)) {
       return null
     }
-    return createSession('move', (start, delta) => {
-      const bounds = {
-        size: start,
-        viewport: geometry.getViewport(),
-        headerHeight: geometry.getHeaderHeight(),
-      }
-      const offset = { x: start.x + delta.x, y: start.y + delta.y }
-      return { ...start, ...clampPosition(offset, bounds) }
-    })
+    return createSession('move', transforms.move)
   })
 
   const getResizeHandlers = (direction: ResizeDirection) =>
     bind(() =>
       createSession('resize', (start, delta) =>
-        resizeRect({
-          start,
-          direction,
-          delta,
-          viewport: geometry.getViewport(),
-          headerHeight: geometry.getHeaderHeight(),
-          minSize,
-          maxSize,
-        }),
+        transforms.resize(start, direction, delta),
       ),
     )
 

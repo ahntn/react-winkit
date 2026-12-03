@@ -37,6 +37,12 @@ export function toOffset(topLeft: Position, size: Size, viewport: Size): Positio
   }
 }
 
+const RUBBER_BAND = 0.3
+
+/** Where to draw a drag that has gone past its limit: a fraction of the way beyond. */
+export const rubberBand = (raw: number, limit: number) =>
+  limit + (raw - limit) * RUBBER_BAND
+
 type Bounds = { size: Size; viewport: Size; headerHeight: number }
 
 /** Keeps the whole header on screen. The body may hang off the bottom. */

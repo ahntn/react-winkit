@@ -41,6 +41,11 @@ export type ModalProps = GeometryProps & {
   hasBackdrop?: boolean
   /** Close on Escape. Default `true`. */
   shouldCloseOnEscape?: boolean
-  /** Element to focus on open. Defaults to the first focusable element. */
+  /**
+   * Viewports narrower than this show a full-screen sheet that cannot be moved or
+   * resized. Default 640; `0` turns the sheet off.
+   */
+  sheetBreakpoint?: number
+  /** Element to focus on open. Defaults to the close button. */
   initialFocus?: RefObject<HTMLElement | null>
 }

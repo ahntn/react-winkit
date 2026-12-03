@@ -1,15 +1,23 @@
 import * as Dialog from '@radix-ui/react-dialog'
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
+import type { RefObject } from 'react'
 
 import { useGeometryGestures } from './hooks/use-geometry-gestures'
+import { useKeyboardGeometry } from './hooks/use-keyboard-geometry'
+import { useMediaQuery } from './hooks/use-media-query'
 import type { useOpenerFocus } from './hooks/use-opener-focus'
 import { useWindowGeometry } from './hooks/use-window-geometry'
+import { ModalHeader } from './modal-header'
 import type { ModalProps } from './modal-props'
+import { getPresence } from './motion-presets'
 import { ResizeHandles } from './resize-handles'
+
+const DEFAULT_SHEET_BREAKPOINT = 640
 
 type ModalWindowProps = {
   modalProps: ModalProps
   focusHandlers: ReturnType<typeof useOpenerFocus>
+  closeRef: RefObject<HTMLButtonElement | null>
 }
 
 /**
@@ -17,20 +25,26 @@ type ModalWindowProps = {
  * window resize listener exists only while there is a window.
  */
 export function ModalWindow(props: ModalWindowProps) {
-  const { modalProps, focusHandlers } = props
+  const { modalProps, focusHandlers, closeRef } = props
   const {
     title,
     description,
     children,
     isModal = true,
     shouldCloseOnEscape = true,
+    sheetBreakpoint = DEFAULT_SHEET_BREAKPOINT,
   } = modalProps
-  const geometry = useWindowGeometry(modalProps)
+  // "Below the breakpoint": 640 means 639px and narrower. 0 never matches.
+  const isSheet = useMediaQuery(`(max-width: ${sheetBreakpoint - 1}px)`)
+  const geometry = useWindowGeometry(modalProps, isSheet)
   const { style, windowRef, headerRef } = geometry
   const { dragHandlers, getResizeHandlers } = useGeometryGestures(geometry, modalProps)
+  const keyboardHandlers = useKeyboardGeometry(geometry, modalProps)
+  const presence = getPresence(useReducedMotion(), true)
 
   return (
     <Dialog.Content
+      forceMount
       asChild
       // Radix does not set aria-modal itself. Omit it entirely for non-modal windows.
       aria-modal={isModal ? true : undefined}
@@ -50,20 +64,29 @@ export function ModalWindow(props: ModalWindowProps) {
       }}
       {...focusHandlers}
     >
-      <motion.div ref={windowRef} className="mk-modal" data-modal={isModal} style={style}>
-        <header ref={headerRef} className="mk-header" {...dragHandlers}>
-          <Dialog.Title className="mk-title">{title}</Dialog.Title>
-          <Dialog.Close className="mk-close" aria-label="Close">
-            <span aria-hidden>×</span>
-          </Dialog.Close>
-        </header>
+      <motion.div
+        ref={windowRef}
+        className="mk-modal"
+        data-modal={isModal}
+        // The sheet is pure CSS over the same element, so geometry survives rotation.
+        data-sheet={isSheet || undefined}
+        style={style}
+        {...presence}
+      >
+        <ModalHeader
+          title={title}
+          headerRef={headerRef}
+          closeRef={closeRef}
+          dragHandlers={isSheet ? undefined : dragHandlers}
+          keyboardHandlers={isSheet ? undefined : keyboardHandlers}
+        />
         {description ? (
           <Dialog.Description className="mk-description">
             {description}
           </Dialog.Description>
         ) : null}
         <div className="mk-body">{children}</div>
-        <ResizeHandles getHandlers={getResizeHandlers} />
+        {isSheet ? null : <ResizeHandles getHandlers={getResizeHandlers} />}
       </motion.div>
     </Dialog.Content>
   )

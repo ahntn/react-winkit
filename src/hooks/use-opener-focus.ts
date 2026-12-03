@@ -5,7 +5,10 @@ import { useRef, type RefObject } from 'react'
  * (and later from the manager), so we remember whatever had focus when the dialog
  * opened and put focus back there ourselves.
  */
-export function useOpenerFocus(initialFocus: RefObject<HTMLElement | null> | undefined) {
+export function useOpenerFocus(
+  initialFocus: RefObject<HTMLElement | null> | undefined,
+  fallbackFocus: RefObject<HTMLElement | null>,
+) {
   const openerRef = useRef<HTMLElement | null>(null)
 
   const onOpenAutoFocus = (event: Event) => {
@@ -13,9 +16,11 @@ export function useOpenerFocus(initialFocus: RefObject<HTMLElement | null> | und
     const active = document.activeElement
     openerRef.current =
       active instanceof HTMLElement && active !== document.body ? active : null
-    if (initialFocus?.current) {
+    // Without this, Radix would focus the "Move or resize" button, which comes first.
+    const target = initialFocus?.current ?? fallbackFocus.current
+    if (target) {
       event.preventDefault()
-      initialFocus.current.focus()
+      target.focus()
     }
   }
 

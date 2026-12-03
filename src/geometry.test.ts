@@ -2,6 +2,7 @@ import {
   clampPosition,
   fitSize,
   resizeRect,
+  rubberBand,
   toOffset,
   toTopLeft,
   type Rect,
@@ -99,6 +100,13 @@ describe('resizeRect', () => {
   it('does not clamp the axis that is not being resized', () => {
     const rect = resize({ direction: 'e', minSize: { width: 200, height: 500 } })
     expect(rect.height).toBe(300)
+  })
+})
+
+describe('rubberBand', () => {
+  it('follows only part of the way past the limit', () => {
+    expect(rubberBand(200, 100)).toBe(130)
+    expect(rubberBand(100, 100)).toBe(100)
   })
 })
 

@@ -6,8 +6,8 @@ import { Modal, type ModalProps, type Position } from '.'
 
 // jsdom has no layout engine, so the following are faked on purpose:
 // - the viewport (documentElement.clientWidth / clientHeight) is VIEWPORT;
-// - getBoundingClientRect returns the inline width/height, else AUTO_SIZE, and
-//   HEADER_HEIGHT for the header. Only sizes are faked: the code never reads left/top;
+// - offsetWidth/offsetHeight return the inline width/height, else AUTO_SIZE, and
+//   HEADER_HEIGHT for the header. The code never reads left/top;
 // - setPointerCapture does not exist in jsdom and is stubbed.
 // These tests check the wiring. Real layout has to be checked in a browser.
 const VIEWPORT = { width: 1000, height: 800 }
@@ -23,16 +23,18 @@ const setViewport = (width: number, height: number) => {
 beforeEach(() => {
   setViewport(VIEWPORT.width, VIEWPORT.height)
   Element.prototype.setPointerCapture = vi.fn()
-  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
-    this: Element,
+  vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (
+    this: HTMLElement,
   ) {
-    const style = this instanceof HTMLElement ? this.style : undefined
-    const width = parseFloat(style?.width ?? '') || AUTO_SIZE.width
-    const height =
-      this.tagName === 'HEADER'
-        ? HEADER_HEIGHT
-        : parseFloat(style?.height ?? '') || AUTO_SIZE.height
-    return new DOMRect(0, 0, width, height)
+    return parseFloat(this.style.width) || AUTO_SIZE.width
+  })
+  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (
+    this: HTMLElement,
+  ) {
+    if (this.tagName === 'HEADER') {
+      return HEADER_HEIGHT
+    }
+    return parseFloat(this.style.height) || AUTO_SIZE.height
   })
 })
 

@@ -55,7 +55,7 @@
   box-shadow: var(--mk-shadow);
 }
 .mk-modal:focus-visible,
-.mk-close:focus-visible {
+.mk-button:focus-visible {
   outline: 2px solid var(--mk-focus);
   outline-offset: 2px;
 }
@@ -77,7 +77,11 @@
   font-size: 1rem;
   font-weight: 600;
 }
-.mk-close {
+.mk-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+.mk-button {
   border: 0;
   background: none;
   color: inherit;
@@ -152,4 +156,42 @@
 .mk-resize--nw,
 .mk-resize--se {
   cursor: nwse-resize;
+}
+
+/* Bigger targets for fingers. */
+@media (pointer: coarse) {
+  .mk-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .mk-resize--n,
+  .mk-resize--s {
+    height: 20px;
+  }
+  .mk-resize--e,
+  .mk-resize--w {
+    width: 20px;
+  }
+  .mk-resize--ne,
+  .mk-resize--nw,
+  .mk-resize--se,
+  .mk-resize--sw {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Small screens. !important beats the inline geometry that motion writes. */
+.mk-modal[data-sheet] {
+  width: 100% !important;
+  height: 100% !important;
+  transform: none !important;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+}
+.mk-modal[data-sheet] .mk-header {
+  cursor: auto;
+  touch-action: auto;
 }
