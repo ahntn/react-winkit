@@ -1,6 +1,24 @@
 import type { ReactNode, RefObject } from 'react'
 
-export type ModalProps = {
+import type { Position, Rect, Size } from './geometry'
+
+/** `move` while dragging, `resize` while resizing, `end` once the change is final. */
+export type GeometryPhase = 'move' | 'resize' | 'end'
+
+export type GeometryProps = {
+  /** Controlled offset from the centred placement. `{ x: 0, y: 0 }` is centred. */
+  position?: Position
+  defaultPosition?: Position
+  /** Controlled size. `null` sizes to the content. */
+  size?: Size | null
+  defaultSize?: Size
+  /** Limits for user resizing. Default minimum 240 x 160, no maximum but the screen. */
+  minSize?: Size
+  maxSize?: Size
+  onGeometryChange?: (rect: Rect, phase: GeometryPhase) => void
+}
+
+export type ModalProps = GeometryProps & {
   /** Controlled open state. Pair with `onOpenChange`. */
   isOpen?: boolean
   /** Initial open state when uncontrolled. */
