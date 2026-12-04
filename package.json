@@ -7,7 +7,11 @@
     "type": "git",
     "url": "git+https://github.com/ahntn/react-winkit.git"
   },
-  "homepage": "https://github.com/ahntn/react-winkit#readme",
+  "homepage": "https://ahntn.github.io/react-winkit/",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/ahntn"
+  },
   "bugs": "https://github.com/ahntn/react-winkit/issues",
   "keywords": [
     "react",

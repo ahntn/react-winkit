@@ -28,7 +28,18 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm verify
       - uses: changesets/action@v2
+        id: changesets
         with:
           publish-script: pnpm release
         env:
           NPM_CONFIG_PROVENANCE: 'true'
+      - name: Create GitHub Release
+        if: steps.changesets.outputs.published == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          tag="v$version"
+          # Extract the latest changelog section (between first and second ## heading)
+          notes=$(awk '/^## /{n++} n==1{print} n==2{exit}' CHANGELOG.md | tail -n +2)
+          gh release create "$tag" --title "$tag" --notes "$notes"

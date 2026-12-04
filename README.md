@@ -2,6 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/react-winkit)](https://www.npmjs.com/package/react-winkit)
 [![license](https://img.shields.io/npm/l/react-winkit)](LICENSE)
+[![Sponsor](https://img.shields.io/github/sponsors/ahntn)](https://github.com/sponsors/ahntn)
 
 An accessible React modal that can be dragged and resized, plus a modal manager for opening modals imperatively and awaiting their result.
 
@@ -12,6 +13,23 @@ An accessible React modal that can be dragged and resized, plus a modal manager 
 - Responsive: collapses to a full-screen sheet on narrow viewports
 - Respects `prefers-reduced-motion`
 - Themeable via CSS variables
+
+## Table of contents
+
+- [Live demo](#live-demo)
+- [Install](#install)
+- [Usage](#usage)
+  - [Single modal](#single-modal)
+  - [Modal manager](#modal-manager)
+- [Props](#props)
+- [Theming](#theming)
+- [Tests](#tests)
+- [Known limitations](#known-limitations)
+- [Support](#support)
+
+## Live demo
+
+Browse interactive examples in Storybook: **[ahntn.github.io/react-winkit](https://ahntn.github.io/react-winkit/)**
 
 ## Install
 
@@ -156,6 +174,28 @@ All available variables are listed in [`src/styles.css`](src/styles.css).
 - Screen readers are not announced the new position or size after arrow-key moves.
 - Touch drag and resize are not tested on a physical device.
 - Geometry is not persisted — save it yourself via `onGeometryChange`.
+
+## Support
+
+react-winkit is free and MIT-licensed. If it saves you time or you ship it in a product, please consider [sponsoring on GitHub](https://github.com/sponsors/ahntn).
+
+Sponsorship funds:
+
+- Real-device testing for touch drag and resize
+- Screen reader announcements after keyboard moves
+- Geometry persistence and new features
+- Ongoing maintenance and dependency upgrades
+
+### Sponsors
+
+<a href="https://gambasoft.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/sponsors/gambasoft-horizontal-light.svg">
+    <img src="docs/sponsors/gambasoft-horizontal-dark.svg" alt="Gambasoft" width="140">
+  </picture>
+</a>
+
+Your logo could be here. [Become a sponsor](https://github.com/sponsors/ahntn).
 
 ## License
 
