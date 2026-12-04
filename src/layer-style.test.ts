@@ -6,10 +6,10 @@ describe('getLayerStyle', () => {
   })
 
   it('returns a calc zIndex for layer 0', () => {
-    expect(getLayerStyle(0)).toEqual({ zIndex: 'calc(var(--mk-z) + 0)' })
+    expect(getLayerStyle(0)).toEqual({ zIndex: 'calc(var(--rw-z) + 0)' })
   })
 
   it('returns a calc zIndex for a positive layer', () => {
-    expect(getLayerStyle(3)).toEqual({ zIndex: 'calc(var(--mk-z) + 3)' })
+    expect(getLayerStyle(3)).toEqual({ zIndex: 'calc(var(--rw-z) + 3)' })
   })
 })

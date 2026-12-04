@@ -4,18 +4,18 @@ Direction: drafting sheet. Window geometry is the thing being measured. Keep it 
 
 ## Component defaults (`src/styles.css`)
 
-The component sets no font and takes the host's. Hosts theme it through the `--mk-*` variables.
+The component sets no font and takes the host's. Hosts theme it through the `--rw-*` variables.
 
 | Variable          | Value                             |
 | ----------------- | --------------------------------- |
-| `--mk-surface`    | `#ffffff`                         |
-| `--mk-text`       | `#10263f`                         |
-| `--mk-text-muted` | `#43566e`                         |
-| `--mk-border`     | `#7d96b0`                         |
-| `--mk-focus`      | `#1d5fd0`                         |
-| `--mk-backdrop`   | `rgb(16 38 63 / 0.45)`            |
-| `--mk-radius`     | `2px`                             |
-| `--mk-shadow`     | `0 8px 24px rgb(16 38 63 / 0.18)` |
+| `--rw-surface`    | `#ffffff`                         |
+| `--rw-text`       | `#10263f`                         |
+| `--rw-text-muted` | `#43566e`                         |
+| `--rw-border`     | `#7d96b0`                         |
+| `--rw-focus`      | `#1d5fd0`                         |
+| `--rw-backdrop`   | `rgb(16 38 63 / 0.45)`            |
+| `--rw-radius`     | `2px`                             |
+| `--rw-shadow`     | `0 8px 24px rgb(16 38 63 / 0.18)` |
 
 ## Docs only (`.storybook/`)
 

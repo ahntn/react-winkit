@@ -33,14 +33,14 @@ itself runs inside a host application, which owns the surrounding look.
 ## Capabilities and Constraints
 
 - React and strict TypeScript; Radix Dialog for focus trap and scroll lock; motion;
-  XState. Plain CSS themed with `--mk-*` variables, no Tailwind.
+  XState. Plain CSS themed with `--rw-*` variables, no Tailwind.
 - Not published to npm yet. No persistence in the library.
 - Known limitations are listed in the README and stay stated.
 - Own API and names only (clean-room).
 
 ## Brand Commitments
 
-The name `modal-kit` and the `--mk-*` variable names. Everything visual is open.
+The name `modal-kit` and the `--rw-*` variable names. Everything visual is open.
 
 ## Evidence on Hand
 

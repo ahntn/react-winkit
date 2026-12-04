@@ -113,12 +113,12 @@ export const App = () => (
 
 ## Theming
 
-Override `--mk-*` CSS variables after importing `react-winkit/styles.css`:
+Override `--rw-*` CSS variables after importing `react-winkit/styles.css`:
 
 ```css
 :root {
-  --mk-background: #fff;
-  --mk-border-radius: 8px;
+  --rw-background: #fff;
+  --rw-border-radius: 8px;
 }
 ```
 

@@ -1,26 +1,26 @@
-/* react-winkit base styles. Theme by overriding the --mk-* variables. */
+/* react-winkit base styles. Theme by overriding the --rw-* variables. */
 :root {
-  --mk-surface: #ffffff;
-  --mk-text: #10263f;
-  --mk-text-muted: #43566e;
-  --mk-border: #7d96b0;
-  --mk-focus: #1d5fd0;
-  --mk-backdrop: rgb(16 38 63 / 0.45);
-  --mk-radius: 2px;
-  --mk-shadow: 0 8px 24px rgb(16 38 63 / 0.18);
-  --mk-z: 1000;
+  --rw-surface: #ffffff;
+  --rw-text: #10263f;
+  --rw-text-muted: #43566e;
+  --rw-border: #7d96b0;
+  --rw-focus: #1d5fd0;
+  --rw-backdrop: rgb(16 38 63 / 0.45);
+  --rw-radius: 2px;
+  --rw-shadow: 0 8px 24px rgb(16 38 63 / 0.18);
+  --rw-z: 1000;
 }
 
 .mk-backdrop {
   position: fixed;
   inset: 0;
-  background: var(--mk-backdrop);
-  z-index: var(--mk-z);
+  background: var(--rw-backdrop);
+  z-index: var(--rw-z);
 }
 .mk-scroll-lock {
   position: fixed;
   inset: 0;
-  z-index: var(--mk-z);
+  z-index: var(--rw-z);
 }
 .mk-backdrop--passive {
   pointer-events: none;
@@ -34,7 +34,7 @@
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  z-index: var(--mk-z);
+  z-index: var(--rw-z);
 }
 
 .mk-modal {
@@ -48,15 +48,15 @@
   flex-direction: column;
   max-width: calc(100vw - 2rem);
   max-height: calc(100vh - 2rem);
-  background: var(--mk-surface);
-  color: var(--mk-text);
-  border: 1px solid var(--mk-border);
-  border-radius: var(--mk-radius);
-  box-shadow: var(--mk-shadow);
+  background: var(--rw-surface);
+  color: var(--rw-text);
+  border: 1px solid var(--rw-border);
+  border-radius: var(--rw-radius);
+  box-shadow: var(--rw-shadow);
 }
 .mk-modal:focus-visible,
 .mk-button:focus-visible {
-  outline: 2px solid var(--mk-focus);
+  outline: 2px solid var(--rw-focus);
   outline-offset: 2px;
 }
 
@@ -66,7 +66,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--mk-border);
+  border-bottom: 1px solid var(--rw-border);
   cursor: move;
   user-select: none;
   /* Stops touch scrolling from stealing the drag. Handles only, so the body scrolls. */
@@ -88,13 +88,13 @@
   font-size: 1.25rem;
   line-height: 1;
   padding: 0.25rem 0.5rem;
-  border-radius: var(--mk-radius);
+  border-radius: var(--rw-radius);
   cursor: pointer;
 }
 .mk-description {
   margin: 0;
   padding: 0.75rem 1rem 0;
-  color: var(--mk-text-muted);
+  color: var(--rw-text-muted);
 }
 .mk-body {
   flex: 1;
