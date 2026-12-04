@@ -1,7 +1,7 @@
 {
   "name": "react-winkit",
   "version": "0.2.0",
-  "description": "Portfolio project: accessible, draggable and resizable React modal plus a modal manager.",
+  "description": "Accessible, draggable and resizable React modal with a manager for stacking and imperatively opening windows.",
   "license": "MIT",
   "repository": {
     "type": "git",
