@@ -13,9 +13,17 @@
     "react",
     "modal",
     "dialog",
-    "accessibility",
+    "window",
+    "window-manager",
     "draggable",
-    "resizable"
+    "resizable",
+    "accessibility",
+    "a11y",
+    "floating",
+    "overlay",
+    "popup",
+    "stack",
+    "typescript"
   ],
   "type": "module",
   "sideEffects": [
