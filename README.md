@@ -1,7 +1,7 @@
-# modal-kit
+# react-winkit
 
-[![npm version](https://img.shields.io/npm/v/modal-kit)](https://www.npmjs.com/package/modal-kit)
-[![license](https://img.shields.io/npm/l/modal-kit)](LICENSE)
+[![npm version](https://img.shields.io/npm/v/react-winkit)](https://www.npmjs.com/package/react-winkit)
+[![license](https://img.shields.io/npm/l/react-winkit)](LICENSE)
 
 An accessible React modal that can be dragged and resized, plus a modal manager for opening modals imperatively and awaiting their result.
 
@@ -16,11 +16,11 @@ An accessible React modal that can be dragged and resized, plus a modal manager 
 ## Install
 
 ```bash
-npm install modal-kit
+npm install react-winkit
 # or
-pnpm add modal-kit
+pnpm add react-winkit
 # or
-yarn add modal-kit
+yarn add react-winkit
 ```
 
 Install peer dependencies if you don't have them:
@@ -32,7 +32,7 @@ npm install react react-dom motion xstate @radix-ui/react-dialog
 Import the stylesheet once in your app:
 
 ```ts
-import 'modal-kit/styles.css'
+import 'react-winkit/styles.css'
 ```
 
 ## Usage
@@ -41,7 +41,7 @@ import 'modal-kit/styles.css'
 
 ```tsx
 import { useState } from 'react'
-import { Modal } from 'modal-kit'
+import { Modal } from 'react-winkit'
 
 export function Settings() {
   const [isOpen, setIsOpen] = useState(false)
@@ -61,7 +61,7 @@ export function Settings() {
 Wrap the app in `ModalProvider`. Open a modal imperatively and await its return value.
 
 ```tsx
-import { Modal, ModalProvider, useModals, type ModalControls } from 'modal-kit'
+import { Modal, ModalProvider, useModals, type ModalControls } from 'react-winkit'
 
 function Confirm(props: { name: string } & ModalControls<boolean>) {
   const { name, close } = props
@@ -113,7 +113,7 @@ export const App = () => (
 
 ## Theming
 
-Override `--mk-*` CSS variables after importing `modal-kit/styles.css`:
+Override `--mk-*` CSS variables after importing `react-winkit/styles.css`:
 
 ```css
 :root {

@@ -1,5 +1,5 @@
 ---
-'modal-kit': minor
+'react-winkit': minor
 ---
 
 Drag by the header and resize from any edge or corner, with controlled and

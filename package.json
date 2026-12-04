@@ -1,14 +1,14 @@
 {
-  "name": "modal-kit",
+  "name": "react-winkit",
   "version": "0.1.0",
   "description": "Portfolio project: accessible, draggable and resizable React modal plus a modal manager.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ahntn/modal-kit.git"
+    "url": "git+https://github.com/ahntn/react-winkit.git"
   },
-  "homepage": "https://github.com/ahntn/modal-kit#readme",
-  "bugs": "https://github.com/ahntn/modal-kit/issues",
+  "homepage": "https://github.com/ahntn/react-winkit#readme",
+  "bugs": "https://github.com/ahntn/react-winkit/issues",
   "keywords": [
     "react",
     "modal",

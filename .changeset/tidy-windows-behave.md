@@ -1,5 +1,5 @@
 ---
-'modal-kit': minor
+'react-winkit': minor
 ---
 
 Add `canMaximize`, offset new managed floating windows from each other, and stop a drag at

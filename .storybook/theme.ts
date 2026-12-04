@@ -3,7 +3,7 @@ import { create } from 'storybook/theming'
 // One theme shared by the Storybook sidebar and the docs pages.
 export const SHEET_THEME = create({
   base: 'light',
-  brandTitle: 'modal-kit',
+  brandTitle: 'react-winkit',
   fontBase: "Barlow, 'Helvetica Neue', sans-serif",
   fontCode: 'ui-monospace, Menlo, monospace',
   colorPrimary: '#14477a',

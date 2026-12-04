@@ -1,5 +1,5 @@
 ---
-'modal-kit': minor
+'react-winkit': minor
 ---
 
 Add keyboard move and resize, enter, exit and snap-back motion with reduced

@@ -1,4 +1,4 @@
-/* modal-kit base styles. Theme by overriding the --mk-* variables. */
+/* react-winkit base styles. Theme by overriding the --mk-* variables. */
 :root {
   --mk-surface: #ffffff;
   --mk-text: #10263f;
