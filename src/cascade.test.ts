@@ -21,11 +21,17 @@ describe('withCascade', () => {
   })
 
   it('offsets a free window by slot * CASCADE_STEP', () => {
-    expect(withCascade(props({ isModal: false }), 3).defaultPosition).toEqual({ x: 96, y: 96 })
+    expect(withCascade(props({ isModal: false }), 3).defaultPosition).toEqual({
+      x: 96,
+      y: 96,
+    })
   })
 
   it('slot 0 results in a zero offset', () => {
-    expect(withCascade(props({ isModal: false }), 0).defaultPosition).toEqual({ x: 0, y: 0 })
+    expect(withCascade(props({ isModal: false }), 0).defaultPosition).toEqual({
+      x: 0,
+      y: 0,
+    })
   })
 
   it('defaults slot to 0 when omitted', () => {
