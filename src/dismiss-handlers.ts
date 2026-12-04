@@ -25,7 +25,7 @@ export const getDismissHandlers = (rules: DismissRules) => {
       // in that window would close the modal underneath it.
       const { target } = event
       const isOtherWindow =
-        target instanceof Element && target.closest('.mk-modal') !== null
+        target instanceof Element && target.closest('.rw-modal') !== null
       if (!isModal || isOtherWindow) {
         event.preventDefault()
       }

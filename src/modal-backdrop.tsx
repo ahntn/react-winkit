@@ -20,7 +20,7 @@ export const ModalBackdrop = (props: ModalBackdropProps) => {
     return (
       <Dialog.Overlay forceMount asChild>
         <motion.div
-          className={hasBackdrop ? 'mk-backdrop' : 'mk-scroll-lock'}
+          className={hasBackdrop ? 'rw-backdrop' : 'rw-scroll-lock'}
           style={style}
           {...presence}
         />
@@ -33,7 +33,7 @@ export const ModalBackdrop = (props: ModalBackdropProps) => {
   // Radix renders no overlay for non-modal dialogs, so we draw a click-through one.
   return (
     <motion.div
-      className="mk-backdrop mk-backdrop--passive"
+      className="rw-backdrop rw-backdrop--passive"
       aria-hidden
       style={style}
       {...presence}

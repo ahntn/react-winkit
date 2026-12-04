@@ -27,7 +27,7 @@ function Harness(props: Partial<ModalProps>) {
 const getPage = () => screen.getByRole('main', { hidden: true })
 
 // The backdrop is decorative and has no accessible role, so only a selector can find it.
-const queryBackdrop = () => document.querySelector('.mk-backdrop')
+const queryBackdrop = () => document.querySelector('.rw-backdrop')
 
 const openIt = async () => {
   const user = userEvent.setup()
@@ -230,7 +230,7 @@ describe('backdrop', () => {
     await openIt()
     const el = queryBackdrop()
     expect(el).toHaveAttribute('aria-hidden', 'true')
-    expect(el).toHaveClass('mk-backdrop--passive')
+    expect(el).toHaveClass('rw-backdrop--passive')
   })
 })
 

@@ -20,7 +20,7 @@ export const ModalHeader = (props: ModalHeaderProps) => {
   return (
     // Not a <header>: outside a sectioning element it is a page banner, once per window.
     <div
-      className="mk-header"
+      className="rw-header"
       {...dragHandlers}
       onDoubleClick={(event) => {
         // Buttons act on their own; only the bare title bar toggles.
@@ -29,12 +29,12 @@ export const ModalHeader = (props: ModalHeaderProps) => {
         }
       }}
     >
-      <Dialog.Title className="mk-title">{title}</Dialog.Title>
-      <div className="mk-actions">
+      <Dialog.Title className="rw-title">{title}</Dialog.Title>
+      <div className="rw-actions">
         {keyboardHandlers ? (
           <button
             type="button"
-            className="mk-button"
+            className="rw-button"
             aria-label="Move or resize"
             aria-describedby={hintId}
             {...keyboardHandlers}
@@ -48,14 +48,14 @@ export const ModalHeader = (props: ModalHeaderProps) => {
         {toggleMaximize ? (
           <button
             type="button"
-            className="mk-button"
+            className="rw-button"
             aria-label={isMaximized ? 'Restore size' : 'Maximize'}
             onClick={toggleMaximize}
           >
             <span aria-hidden>{isMaximized ? '❐' : '□'}</span>
           </button>
         ) : null}
-        <Dialog.Close ref={closeRef} className="mk-button" aria-label="Close">
+        <Dialog.Close ref={closeRef} className="rw-button" aria-label="Close">
           <span aria-hidden>×</span>
         </Dialog.Close>
       </div>

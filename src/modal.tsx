@@ -26,7 +26,7 @@ export const Modal = (props: ModalProps) => {
               hasBackdrop={hasBackdrop}
               layer={managed?.layer}
             />
-            <div className="mk-viewport" style={getLayerStyle(managed?.layer)}>
+            <div className="rw-viewport" style={getLayerStyle(managed?.layer)}>
               <ModalWindow
                 modalProps={props}
                 focusHandlers={focusHandlers}

@@ -15,7 +15,7 @@ export const ResizeHandles = (props: ResizeHandlesProps) => {
   return DIRECTIONS.map((direction) => (
     <div
       key={direction}
-      className={`mk-resize mk-resize--${direction}`}
+      className={`rw-resize rw-resize--${direction}`}
       data-direction={direction}
       aria-hidden
       {...getHandlers(direction)}

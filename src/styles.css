@@ -11,23 +11,23 @@
   --rw-z: 1000;
 }
 
-.mk-backdrop {
+.rw-backdrop {
   position: fixed;
   inset: 0;
   background: var(--rw-backdrop);
   z-index: var(--rw-z);
 }
-.mk-scroll-lock {
+.rw-scroll-lock {
   position: fixed;
   inset: 0;
   z-index: var(--rw-z);
 }
-.mk-backdrop--passive {
+.rw-backdrop--passive {
   pointer-events: none;
 }
 
 /* Full-viewport flex wrapper: the modal is centred and sizes to its content. */
-.mk-viewport {
+.rw-viewport {
   position: fixed;
   inset: 0;
   display: flex;
@@ -37,7 +37,7 @@
   z-index: var(--rw-z);
 }
 
-.mk-modal {
+.rw-modal {
   position: relative;
   pointer-events: auto;
   /* Flex items refuse to shrink below their content unless told otherwise. */
@@ -54,13 +54,13 @@
   border-radius: var(--rw-radius);
   box-shadow: var(--rw-shadow);
 }
-.mk-modal:focus-visible,
-.mk-button:focus-visible {
+.rw-modal:focus-visible,
+.rw-button:focus-visible {
   outline: 2px solid var(--rw-focus);
   outline-offset: 2px;
 }
 
-.mk-header {
+.rw-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -72,16 +72,16 @@
   /* Stops touch scrolling from stealing the drag. Handles only, so the body scrolls. */
   touch-action: none;
 }
-.mk-title {
+.rw-title {
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
 }
-.mk-actions {
+.rw-actions {
   display: flex;
   gap: 0.25rem;
 }
-.mk-button {
+.rw-button {
   border: 0;
   background: none;
   color: inherit;
@@ -91,12 +91,12 @@
   border-radius: var(--rw-radius);
   cursor: pointer;
 }
-.mk-description {
+.rw-description {
   margin: 0;
   padding: 0.75rem 1rem 0;
   color: var(--rw-text-muted);
 }
-.mk-body {
+.rw-body {
   flex: 1;
   min-height: 0;
   padding: 1rem;
@@ -104,86 +104,86 @@
 }
 
 /* Invisible strips straddling each edge; corners come last so they sit on top. */
-.mk-resize {
+.rw-resize {
   position: absolute;
   touch-action: none;
 }
-.mk-resize--n,
-.mk-resize--s {
+.rw-resize--n,
+.rw-resize--s {
   left: 0;
   right: 0;
   height: 8px;
   cursor: ns-resize;
 }
-.mk-resize--e,
-.mk-resize--w {
+.rw-resize--e,
+.rw-resize--w {
   top: 0;
   bottom: 0;
   width: 8px;
   cursor: ew-resize;
 }
-.mk-resize--ne,
-.mk-resize--nw,
-.mk-resize--se,
-.mk-resize--sw {
+.rw-resize--ne,
+.rw-resize--nw,
+.rw-resize--se,
+.rw-resize--sw {
   width: 14px;
   height: 14px;
 }
-.mk-resize--n,
-.mk-resize--ne,
-.mk-resize--nw {
+.rw-resize--n,
+.rw-resize--ne,
+.rw-resize--nw {
   top: -4px;
 }
-.mk-resize--s,
-.mk-resize--se,
-.mk-resize--sw {
+.rw-resize--s,
+.rw-resize--se,
+.rw-resize--sw {
   bottom: -4px;
 }
-.mk-resize--e,
-.mk-resize--ne,
-.mk-resize--se {
+.rw-resize--e,
+.rw-resize--ne,
+.rw-resize--se {
   right: -4px;
 }
-.mk-resize--w,
-.mk-resize--nw,
-.mk-resize--sw {
+.rw-resize--w,
+.rw-resize--nw,
+.rw-resize--sw {
   left: -4px;
 }
-.mk-resize--ne,
-.mk-resize--sw {
+.rw-resize--ne,
+.rw-resize--sw {
   cursor: nesw-resize;
 }
-.mk-resize--nw,
-.mk-resize--se {
+.rw-resize--nw,
+.rw-resize--se {
   cursor: nwse-resize;
 }
 
 /* Bigger targets for fingers. */
 @media (pointer: coarse) {
-  .mk-button {
+  .rw-button {
     min-width: 44px;
     min-height: 44px;
   }
-  .mk-resize--n,
-  .mk-resize--s {
+  .rw-resize--n,
+  .rw-resize--s {
     height: 20px;
   }
-  .mk-resize--e,
-  .mk-resize--w {
+  .rw-resize--e,
+  .rw-resize--w {
     width: 20px;
   }
-  .mk-resize--ne,
-  .mk-resize--nw,
-  .mk-resize--se,
-  .mk-resize--sw {
+  .rw-resize--ne,
+  .rw-resize--nw,
+  .rw-resize--se,
+  .rw-resize--sw {
     width: 28px;
     height: 28px;
   }
 }
 
 /* Small screens and maximized windows. !important beats the inline geometry that motion writes. */
-.mk-modal[data-sheet],
-.mk-modal[data-maximized] {
+.rw-modal[data-sheet],
+.rw-modal[data-maximized] {
   width: 100% !important;
   height: 100% !important;
   transform: none !important;
@@ -192,8 +192,8 @@
   border: 0;
   border-radius: 0;
 }
-.mk-modal[data-sheet] .mk-header,
-.mk-modal[data-maximized] .mk-header {
+.rw-modal[data-sheet] .rw-header,
+.rw-modal[data-maximized] .rw-header {
   cursor: auto;
   touch-action: auto;
 }

@@ -64,7 +64,7 @@ describe('onInteractOutside', () => {
   it('prevents default when the click target is inside another modal window', () => {
     const inner = document.createElement('div')
     const outer = document.createElement('div')
-    outer.className = 'mk-modal'
+    outer.className = 'rw-modal'
     outer.appendChild(inner)
     document.body.appendChild(outer)
 

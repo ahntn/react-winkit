@@ -61,7 +61,7 @@ const renderManager = () => {
 const queryDialog = (name: string) => screen.queryByRole('dialog', { name, hidden: true })
 const expectGone = (name: string) => waitFor(() => expect(queryDialog(name)).toBeNull())
 const layerOf = (name: string) =>
-  queryDialog(name)?.closest<HTMLElement>('.mk-viewport')?.style.zIndex
+  queryDialog(name)?.closest<HTMLElement>('.rw-viewport')?.style.zIndex
 const isScrollLocked = () => document.body.hasAttribute('data-scroll-locked')
 const getOpener = () => screen.getByRole('button', { name: 'Opener', hidden: true })
 

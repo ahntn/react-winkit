@@ -45,9 +45,9 @@ export const ModalWindow = (props: ModalWindowProps) => {
     >
       <motion.div
         ref={windowRef}
-        className="mk-modal"
+        className="rw-modal"
         data-modal={isModal}
-        data-mk-id={managed?.id}
+        data-rw-id={managed?.id}
         // Capture, so it still counts when content stops propagation.
         onPointerDownCapture={managed?.bringToFront}
         onFocusCapture={managed?.bringToFront}
@@ -66,13 +66,13 @@ export const ModalWindow = (props: ModalWindowProps) => {
           keyboardHandlers={isFixed ? undefined : controls.keyboardHandlers}
         />
         {description ? (
-          <Dialog.Description className="mk-description">
+          <Dialog.Description className="rw-description">
             {description}
           </Dialog.Description>
         ) : null}
         {/* A <Modal> nested in the content is an ordinary one, not the managed entry. */}
         <ManagedContext.Provider value={null}>
-          <div className="mk-body">{children}</div>
+          <div className="rw-body">{children}</div>
         </ManagedContext.Provider>
         {isFixed ? null : <ResizeHandles getHandlers={controls.getResizeHandlers} />}
       </motion.div>
