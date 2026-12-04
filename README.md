@@ -1,15 +1,21 @@
 # react-winkit
 
 [![npm version](https://img.shields.io/npm/v/react-winkit)](https://www.npmjs.com/package/react-winkit)
+[![npm downloads](https://img.shields.io/npm/dw/react-winkit)](https://www.npmjs.com/package/react-winkit)
+[![types](https://img.shields.io/npm/types/react-winkit)](https://www.npmjs.com/package/react-winkit)
+[![bundle size](https://img.shields.io/bundlephobia/minzip/react-winkit)](https://bundlephobia.com/package/react-winkit)
+[![CI](https://img.shields.io/github/actions/workflow/status/ahntn/react-winkit/ci.yml?branch=main&label=CI)](https://github.com/ahntn/react-winkit/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/react-winkit)](LICENSE)
 [![Sponsor](https://img.shields.io/github/sponsors/ahntn)](https://github.com/sponsors/ahntn)
 
 An accessible React modal that can be dragged and resized, plus a modal manager for opening modals imperatively and awaiting their result.
 
+Unlike a plain `<dialog>`, react-winkit lets users reposition and resize the window without any extra wiring. The modal manager opens components imperatively and returns a typed promise result, so you can `await open(Confirm, props)` and act on what the user chose. Multiple modals stack automatically, with Escape routed to the topmost one.
+
 - Drag by the header, resize from any edge or corner
 - Keyboard move and resize via arrow keys
-- Controlled and uncontrolled open state
 - Modal dialog (focus trap + scroll lock) or floating window
+- Stacking: multiple modals with correct z-order and Escape routing
 - Responsive: collapses to a full-screen sheet on narrow viewports
 - Respects `prefers-reduced-motion`
 - Themeable via CSS variables
@@ -21,9 +27,14 @@ An accessible React modal that can be dragged and resized, plus a modal manager 
 - [Usage](#usage)
   - [Single modal](#single-modal)
   - [Modal manager](#modal-manager)
-- [Props](#props)
+  - [Floating window](#floating-window)
+- [API](#api)
+  - [Modal props](#modal-props)
+  - [Modal manager](#modal-manager-1)
 - [Theming](#theming)
+- [Accessibility](#accessibility)
 - [Tests](#tests)
+- [Contributing](#contributing)
 - [Known limitations](#known-limitations)
 - [Support](#support)
 
@@ -34,17 +45,7 @@ Browse interactive examples in Storybook: **[ahntn.github.io/react-winkit](https
 ## Install
 
 ```bash
-npm install react-winkit
-# or
-pnpm add react-winkit
-# or
-yarn add react-winkit
-```
-
-Install peer dependencies if you don't have them:
-
-```bash
-npm install react react-dom motion xstate @radix-ui/react-dialog
+npm install react-winkit react react-dom motion@^11 xstate@^5 @radix-ui/react-dialog@^1.3
 ```
 
 Import the stylesheet once in your app:
@@ -52,6 +53,8 @@ Import the stylesheet once in your app:
 ```ts
 import 'react-winkit/styles.css'
 ```
+
+> **Next.js App Router**: react-winkit uses hooks and browser APIs. Add `"use client"` to any component that imports `Modal` or `useModals`.
 
 ## Usage
 
@@ -76,16 +79,17 @@ export function Settings() {
 
 ### Modal manager
 
-Wrap the app in `ModalProvider`. Open a modal imperatively and await its return value.
+Wrap the app in `ModalProvider`. Open a modal imperatively and await its typed result.
 
 ```tsx
 import { Modal, ModalProvider, useModals, type ModalControls } from 'react-winkit'
 
 function Confirm(props: { name: string } & ModalControls<boolean>) {
-  const { name, close } = props
+  const { name, close, dismiss } = props
   return (
     <Modal title={`Delete ${name}?`}>
       <button onClick={() => close(true)}>Delete</button>
+      <button onClick={() => dismiss()}>Cancel</button>
     </Modal>
   )
 }
@@ -97,6 +101,7 @@ function DeleteButton() {
     if (result.status === 'closed') {
       console.log('confirmed:', result.value) // true
     }
+    // result.status === 'dismissed' when closed via Escape or the close button
   }
   return <button onClick={onClick}>Delete</button>
 }
@@ -108,14 +113,26 @@ export const App = () => (
 )
 ```
 
-`open` accepts `{ opener }` — a ref to the element that should regain focus when the modal closes. `dismissAll()` closes every open modal.
+`open` accepts an optional third argument `{ opener }` — an `HTMLElement` that regains focus when the modal closes. `dismissAll()` closes every open modal.
 
-## Props
+### Floating window
+
+Set `isModal={false}` for a non-blocking window: no focus trap, no scroll lock, no `aria-modal`.
+
+```tsx
+<Modal title="Inspector" isModal={false} hasBackdrop={false} canMaximize>
+  <p>Drag, resize, or maximize.</p>
+</Modal>
+```
+
+## API
+
+### Modal props
 
 | Prop                          | Default      | Description                                                                    |
 | ----------------------------- | ------------ | ------------------------------------------------------------------------------ |
 | `title`, `children`           | required     | Heading (accessible name) and body content                                     |
-| `description`                 |              | Accessible description                                                         |
+| `description`                 |              | Accessible description (`aria-describedby`)                                    |
 | `isOpen`, `isDefaultOpen`     | closed       | Controlled or uncontrolled open state                                          |
 | `onOpenChange`                |              | Called with the next open state                                                |
 | `isModal`                     | `true`       | `false`: floating window, no focus trap or scroll lock                         |
@@ -129,44 +146,78 @@ export const App = () => (
 | `onGeometryChange`            |              | `(rect: Rect, phase: 'move' \| 'resize' \| 'end') => void`                     |
 | `sheetBreakpoint`             | `640`        | Viewport width below which the modal becomes a full-screen sheet; `0` disables |
 
+### Modal manager
+
+**`ModalProvider`** — wrap your app (or subtree) once. No props.
+
+**`useModals()`** — returns `{ open, dismissAll }`. Throws if called outside `ModalProvider`.
+
+| Method       | Signature                                                     | Description                            |
+| ------------ | ------------------------------------------------------------- | -------------------------------------- |
+| `open`       | `(component, props, options?) => Promise<ModalResult<Value>>` | Mount a component and await its result |
+| `dismissAll` | `() => void`                                                  | Close every open modal                 |
+
+`open` options: `{ opener?: HTMLElement \| null }`.
+
+**`ModalControls<Value>`** — injected into every component opened via `open`:
+
+| Property  | Signature                | Description                                                             |
+| --------- | ------------------------ | ----------------------------------------------------------------------- |
+| `close`   | `(value: Value) => void` | Finish with a value; resolves `open` with `{ status: 'closed', value }` |
+| `dismiss` | `() => void`             | Finish without a value; resolves `open` with `{ status: 'dismissed' }`  |
+
+**`ModalResult<Value>`**:
+
+```ts
+{ status: 'closed'; value: Value } | { status: 'dismissed' }
+```
+
 ## Theming
 
 Override `--rw-*` CSS variables after importing `react-winkit/styles.css`:
 
 ```css
 :root {
-  --rw-background: #fff;
-  --rw-border-radius: 8px;
+  --rw-surface: #fff;
+  --rw-radius: 8px;
 }
 ```
 
-All available variables are listed in [`src/styles.css`](src/styles.css).
+| Variable          | Default                           | Description                  |
+| ----------------- | --------------------------------- | ---------------------------- |
+| `--rw-surface`    | `#ffffff`                         | Modal background             |
+| `--rw-text`       | `#10263f`                         | Primary text colour          |
+| `--rw-text-muted` | `#43566e`                         | Secondary text (description) |
+| `--rw-border`     | `#7d96b0`                         | Border and header separator  |
+| `--rw-focus`      | `#1d5fd0`                         | Focus ring colour            |
+| `--rw-backdrop`   | `rgb(16 38 63 / 0.45)`            | Backdrop overlay             |
+| `--rw-radius`     | `2px`                             | Border radius                |
+| `--rw-shadow`     | `0 8px 24px rgb(16 38 63 / 0.18)` | Drop shadow                  |
+| `--rw-z`          | `1000`                            | Base `z-index`               |
+
+All variables and their usage are in [`src/styles.css`](src/styles.css).
+
+## Accessibility
+
+Verified in jsdom unit tests and in a real Chromium browser via Storybook's Vitest plugin:
+
+- Focus trapped inside modal dialogs; Tab cycles through focusable elements
+- Focus returns to the opener element on close
+- `aria-modal="true"` and `aria-hidden` on the page behind for modal dialogs
+- Keyboard move (Arrow keys) and resize (Shift + Arrow keys) from the header
+- Scroll lock applied for modal dialogs (including those without a backdrop)
+- `prefers-reduced-motion`: enter/exit animations are skipped
+- axe accessibility checks pass for all stories
 
 ## Tests
 
-111 unit tests run with [Vitest](https://vitest.dev/) in jsdom, plus accessibility checks in a real Chromium browser via Storybook's Vitest plugin.
+Unit tests (Vitest + jsdom) and browser-based accessibility tests (Storybook's Vitest plugin in Chromium). See [docs/TESTING.md](docs/TESTING.md) for coverage numbers and a full breakdown of what each area covers.
 
-| Metric     | Coverage          |
-| ---------- | ----------------- |
-| Statements | 97.9% (475 / 485) |
-| Branches   | 93.9% (231 / 246) |
-| Functions  | 98.5% (134 / 136) |
-| Lines      | 98.0% (450 / 459) |
+## Contributing
 
-| Area                | What is covered                                                                                                                                       |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Geometry            | `clampPosition`, `resizeRect`, `fitSize`, coordinate conversions, all 8 resize directions                                                             |
-| Cascade             | Modal vs floating, explicit position, slot offset                                                                                                     |
-| Layer style         | `zIndex` calc string, undefined layer                                                                                                                 |
-| Dismiss handlers    | Escape with/without manager, `shouldCloseOnEscape`, outside click, stacked-window click                                                               |
-| Stack order         | `raise` edge cases: id not found, modal id, barrier, already-front                                                                                    |
-| Motion presets      | Default, backdrop (no scale), reduced-motion                                                                                                          |
-| Modal (integration) | Semantics, focus trap, Tab cycling, focus return, `initialFocus`, close button, Escape, backdrop click, scroll lock, `aria-modal`, `aria-hidden`, axe |
-| Keyboard geometry   | Arrow move, Shift+arrow resize, accumulation, modifier guard, sheet breakpoint                                                                        |
-| Pointer geometry    | Drag, resize, `pointercancel`, viewport clamp, re-clamp on resize, controlled/uncontrolled                                                            |
-| Maximize            | Button, double-click, restore, geometry preserved                                                                                                     |
-| Manager             | Three stacked modals, window z-order, `bringToFront`, `dismissAll`, unmount settlement, focus return, Escape routing                                  |
-| Store               | Lifecycle (open → closing → exited), outcome immutability, `destroy`, slot reuse                                                                      |
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Changes are tracked in [CHANGELOG.md](CHANGELOG.md).
 
 ## Known limitations
 
