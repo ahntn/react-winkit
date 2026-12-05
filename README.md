@@ -5,7 +5,7 @@
 [![types](https://img.shields.io/npm/types/react-winkit)](https://www.npmjs.com/package/react-winkit)
 [![bundle size](https://img.shields.io/bundlephobia/minzip/react-winkit)](https://bundlephobia.com/package/react-winkit)
 [![CI](https://img.shields.io/github/actions/workflow/status/ahntn/react-winkit/ci.yml?branch=main&label=CI)](https://github.com/ahntn/react-winkit/actions/workflows/ci.yml)
-[![license](https://img.shields.io/npm/l/react-winkit)](LICENSE)
+[![license](https://img.shields.io/npm/l/react-winkit)](https://github.com/ahntn/react-winkit/blob/main/LICENSE)
 [![Sponsor](https://img.shields.io/github/sponsors/ahntn)](https://github.com/sponsors/ahntn)
 
 An accessible React modal that can be dragged and resized, plus a modal manager for opening modals imperatively and awaiting their result.
@@ -195,7 +195,7 @@ Override `--rw-*` CSS variables after importing `react-winkit/styles.css`:
 | `--rw-shadow`     | `0 8px 24px rgb(16 38 63 / 0.18)` | Drop shadow                  |
 | `--rw-z`          | `1000`                            | Base `z-index`               |
 
-All variables and their usage are in [`src/styles.css`](src/styles.css).
+All variables and their usage are in [`src/styles.css`](https://github.com/ahntn/react-winkit/blob/main/src/styles.css).
 
 ## Accessibility
 
@@ -211,13 +211,13 @@ Verified in jsdom unit tests and in a real Chromium browser via Storybook's Vite
 
 ## Tests
 
-Unit tests (Vitest + jsdom) and browser-based accessibility tests (Storybook's Vitest plugin in Chromium). See [docs/TESTING.md](docs/TESTING.md) for coverage numbers and a full breakdown of what each area covers.
+Unit tests (Vitest + jsdom) and browser-based accessibility tests (Storybook's Vitest plugin in Chromium). See [docs/TESTING.md](https://github.com/ahntn/react-winkit/blob/main/docs/TESTING.md) for coverage numbers and a full breakdown of what each area covers.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](https://github.com/ahntn/react-winkit/blob/main/CONTRIBUTING.md).
 
-Changes are tracked in [CHANGELOG.md](CHANGELOG.md).
+Changes are tracked in [CHANGELOG.md](https://github.com/ahntn/react-winkit/blob/main/CHANGELOG.md).
 
 ## Known limitations
 
@@ -241,8 +241,8 @@ Sponsorship funds:
 
 <a href="https://gambasoft.com">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/sponsors/gambasoft-horizontal-light.svg">
-    <img src="docs/sponsors/gambasoft-horizontal-dark.svg" alt="Gambasoft" width="140">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahntn/react-winkit/main/docs/sponsors/gambasoft-horizontal-light.svg">
+    <img src="https://raw.githubusercontent.com/ahntn/react-winkit/main/docs/sponsors/gambasoft-horizontal-dark.svg" alt="Gambasoft" width="140">
   </picture>
 </a>
 
