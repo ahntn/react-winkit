@@ -1,5 +1,11 @@
 # react-winkit
 
+## 0.2.1
+
+### Patch Changes
+
+- d411e4a: Update the README and package metadata on npm: funding, homepage and absolute links. No code changes.
+
 ## 0.2.0
 
 ### Minor Changes
