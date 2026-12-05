@@ -10,15 +10,13 @@ web
 
 Two audiences, in this order:
 
-1. Engineers and hiring managers reviewing the work, who have a few minutes to judge the
-   behaviour, the code and the decisions.
-2. React developers who might install it and need to integrate it correctly.
+1. React developers who might install it and need to integrate it correctly.
+2. Contributors who want to understand the behaviour, the code and the decisions.
 
 ## Product Purpose
 
-A portfolio project: an accessible, draggable and resizable React modal plus a modal
-manager. Success is a reviewer seeing what it does and how it was built, and a developer
-being able to use it from the docs alone.
+A public library: an accessible, draggable and resizable React modal plus a modal
+manager. Success is a developer being able to use it from the docs alone.
 
 ## Positioning
 
