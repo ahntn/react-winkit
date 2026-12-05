@@ -1,5 +1,11 @@
 # react-winkit
 
+## 0.2.2
+
+### Patch Changes
+
+- 34126bd: Name the copyright holder in the LICENSE. No code changes.
+
 ## 0.2.1
 
 ### Patch Changes
