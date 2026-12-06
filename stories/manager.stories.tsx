@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import axe from 'axe-core'
 import { useState } from 'react'
 import { expect, screen, userEvent, waitFor } from 'storybook/test'
 
@@ -80,11 +81,14 @@ export const Stacked: Story = {
     const { canvas } = context
     await userEvent.click(canvas.getByRole('button', { name: 'Start' }))
     await userEvent.click(await screen.findByRole('button', { name: 'Open another' }))
-    await screen.findByRole('dialog', { name: 'Step 2' })
+    const step2 = await screen.findByRole('dialog', { name: 'Step 2' })
+    await waitFor(() => expect(getComputedStyle(step2).opacity).toBe('1'))
+    expect((await axe.run(step2)).violations).toHaveLength(0)
 
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(queryStep(2)).toBeNull())
-    await expect(queryStep(1)).not.toBeNull()
+    const step1 = queryStep(1)
+    await expect(step1).not.toBeNull()
 
     await userEvent.click(screen.getByRole('button', { name: 'Done' }))
     await waitFor(() => expect(canvas.getByText('Last result: closed')).toBeVisible())
@@ -105,6 +109,7 @@ export const Windows: Story = {
     const first = await screen.findByRole('dialog', { name: 'Window 1' })
     const second = await screen.findByRole('dialog', { name: 'Window 2' })
     await waitFor(() => expect(getComputedStyle(second).opacity).toBe('1'))
+    expect((await axe.run(second)).violations).toHaveLength(0)
     await expect(second.getBoundingClientRect().left).toBeGreaterThan(
       first.getBoundingClientRect().left,
     )
