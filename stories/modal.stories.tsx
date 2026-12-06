@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import axe from 'axe-core'
 import { useState } from 'react'
 import { expect, screen, userEvent, waitFor } from 'storybook/test'
 
@@ -42,7 +43,8 @@ export const Basic: Story = {
     const { canvas } = context
     const opener = canvas.getByRole('button', { name: 'Open' })
     await userEvent.click(opener)
-    await getDialog()
+    const dialog = await getDialog()
+    expect((await axe.run(dialog)).violations).toHaveLength(0)
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     await waitFor(() => expect(opener).toHaveFocus())
@@ -54,6 +56,7 @@ export const KeyboardMoveAndResize: Story = {
     const { canvas } = context
     await userEvent.click(canvas.getByRole('button', { name: 'Open' }))
     const dialog = await getDialog()
+    expect((await axe.run(dialog)).violations).toHaveLength(0)
     screen.getByRole('button', { name: 'Move or resize' }).focus()
 
     const left = getLeft(dialog)
@@ -73,6 +76,7 @@ export const FloatingWindow: Story = {
     const { canvas } = context
     await userEvent.click(canvas.getByRole('button', { name: 'Open' }))
     const dialog = await getDialog()
+    expect((await axe.run(dialog)).violations).toHaveLength(0)
     await expect(dialog).not.toHaveAttribute('aria-modal')
     await expect(document.body).not.toHaveAttribute('data-scroll-locked')
   },

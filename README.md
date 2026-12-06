@@ -6,7 +6,6 @@
 [![bundle size](https://img.shields.io/bundlephobia/minzip/react-winkit)](https://bundlephobia.com/package/react-winkit)
 [![CI](https://img.shields.io/github/actions/workflow/status/ahntn/react-winkit/ci.yml?branch=main&label=CI)](https://github.com/ahntn/react-winkit/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/react-winkit)](https://github.com/ahntn/react-winkit/blob/main/LICENSE)
-[![Sponsor](https://img.shields.io/github/sponsors/ahntn)](https://github.com/sponsors/ahntn)
 
 An accessible React modal that can be dragged and resized, plus a modal manager for opening modals imperatively and awaiting their result.
 
@@ -47,6 +46,15 @@ Browse interactive examples in Storybook: **[ahntn.github.io/react-winkit](https
 ```bash
 npm install react-winkit react react-dom motion@^11 xstate@^5 @radix-ui/react-dialog@^1.3
 ```
+
+Peer packages kept separate so you control the version and avoid duplicate copies in your bundle:
+
+| Package                  | Why                                                                 |
+| ------------------------ | ------------------------------------------------------------------- |
+| `react`, `react-dom`     | Host framework                                                      |
+| `motion`                 | Enter/exit animations and drag                                      |
+| `xstate`                 | Drag/resize state machine                                           |
+| `@radix-ui/react-dialog` | Accessible dialog primitive (focus trap, `aria-modal`, scroll lock) |
 
 Import the stylesheet once in your app:
 
@@ -207,7 +215,7 @@ Verified in jsdom unit tests and in a real Chromium browser via Storybook's Vite
 - Keyboard move (Arrow keys) and resize (Shift + Arrow keys) from the header
 - Scroll lock applied for modal dialogs (including those without a backdrop)
 - `prefers-reduced-motion`: enter/exit animations are skipped
-- axe accessibility checks pass for all stories
+- axe accessibility checks pass for all stories (run in Chromium via story `play` functions)
 
 ## Tests
 
