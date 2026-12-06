@@ -49,11 +49,11 @@ npm install react-winkit react react-dom motion@^11 xstate@^5 @radix-ui/react-di
 
 Peer packages kept separate so you control the version and avoid duplicate copies in your bundle:
 
-| Package | Why |
-| --- | --- |
-| `react`, `react-dom` | Host framework |
-| `motion` | Enter/exit animations and drag |
-| `xstate` | Drag/resize state machine |
+| Package                  | Why                                                                 |
+| ------------------------ | ------------------------------------------------------------------- |
+| `react`, `react-dom`     | Host framework                                                      |
+| `motion`                 | Enter/exit animations and drag                                      |
+| `xstate`                 | Drag/resize state machine                                           |
 | `@radix-ui/react-dialog` | Accessible dialog primitive (focus trap, `aria-modal`, scroll lock) |
 
 Import the stylesheet once in your app:
