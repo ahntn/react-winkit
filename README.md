@@ -35,6 +35,7 @@ Unlike a plain `<dialog>`, react-winkit lets users reposition and resize the win
 - [Tests](#tests)
 - [Contributing](#contributing)
 - [Known limitations](#known-limitations)
+- [Roadmap](ROADMAP.md)
 - [Support](#support)
 
 ## Live demo
