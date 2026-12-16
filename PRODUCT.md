@@ -21,24 +21,25 @@ manager. Success is a developer being able to use it from the docs alone.
 ## Positioning
 
 Window management in one library: drag, resize, stacking, bring-to-front and
-promise-based results together.
+promise-based results together. See `docs/comparison.md` for how existing libraries
+compare.
 
 ## Operating Context
 
-Read through the GitHub README and a Storybook site (not deployed yet). The component
+Read through the GitHub README, the npm page and the Storybook site on GitHub Pages. The component
 itself runs inside a host application, which owns the surrounding look.
 
 ## Capabilities and Constraints
 
 - React and strict TypeScript; Radix Dialog for focus trap and scroll lock; motion;
   XState. Plain CSS themed with `--rw-*` variables, no Tailwind.
-- Not published to npm yet. No persistence in the library.
+- Published to npm as `react-winkit` (0.x). No persistence in the library.
 - Known limitations are listed in the README and stay stated.
 - Own API and names only (clean-room).
 
 ## Brand Commitments
 
-The name `modal-kit` and the `--rw-*` variable names. Everything visual is open.
+The name `react-winkit` and the `--rw-*` variable names. Everything visual is open.
 
 ## Evidence on Hand
 

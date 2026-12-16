@@ -5,13 +5,14 @@ the evidence work below is completed.
 
 ## Now
 
-- Comparison with existing dialog and drag libraries, to be published as
-  `docs/comparison.md`
 - Manual keyboard and screen-reader testing notes, to be published as
   `docs/a11y-notes.md`
 - Touch drag and resize tested on a physical device
 - Feedback from developers trying the README example from scratch
 - Measured package size reported from CI
+
+The comparison with existing dialog and window libraries is in
+[docs/comparison.md](docs/comparison.md).
 
 ## Next (candidates, not commitments)
 
