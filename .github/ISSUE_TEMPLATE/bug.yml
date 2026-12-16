@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in react-winkit does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the README's "Known limitations" first. Report security problems privately through the Security tab, not here.
+  - type: input
+    id: version
+    attributes:
+      label: react-winkit version
+      placeholder: 0.2.2
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: React version, browser and OS
+      placeholder: React 19.2, Firefox 147, macOS 26
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A minimal example helps most, such as a StackBlitz or CodeSandbox link.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: dropdown
+    id: input
+    attributes:
+      label: Input method
+      multiple: true
+      options:
+        - Mouse
+        - Keyboard
+        - Touch
+        - Screen reader

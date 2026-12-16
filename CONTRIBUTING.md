@@ -31,3 +31,7 @@ Releases use [Changesets](https://github.com/changesets/changesets).
 2. Open a pull request. The CI workflow runs `pnpm verify`.
 3. When the PR merges, the release workflow opens a "Version Packages" pull request that bumps the version and updates `CHANGELOG.md`.
 4. Merging the "Version Packages" PR publishes to npm automatically.
+
+## Code of conduct
+
+Taking part in this project means following the [code of conduct](CODE_OF_CONDUCT.md).
