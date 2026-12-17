@@ -247,25 +247,7 @@ Changes are tracked in [CHANGELOG.md](https://github.com/ahntn/react-winkit/blob
 
 ## Support
 
-react-winkit is free and MIT-licensed. If it saves you time or you ship it in a product, please consider [sponsoring on GitHub](https://github.com/sponsors/ahntn).
-
-Sponsorship funds:
-
-- Real-device testing for touch drag and resize
-- Screen reader announcements after keyboard moves
-- Geometry persistence and new features
-- Ongoing maintenance and dependency upgrades
-
-### Sponsors
-
-<a href="https://gambasoft.com">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahntn/react-winkit/main/docs/sponsors/gambasoft-horizontal-light.svg">
-    <img src="https://raw.githubusercontent.com/ahntn/react-winkit/main/docs/sponsors/gambasoft-horizontal-dark.svg" alt="Gambasoft" width="140">
-  </picture>
-</a>
-
-Your logo could be here. [Become a sponsor](https://github.com/sponsors/ahntn).
+Support is best-effort: [open an issue](https://github.com/ahntn/react-winkit/issues/new/choose). You can also [sponsor on GitHub](https://github.com/sponsors/ahntn).
 
 ## License
 
