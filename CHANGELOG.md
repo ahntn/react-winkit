@@ -1,5 +1,12 @@
 # react-winkit
 
+## 0.2.3
+
+### Patch Changes
+
+- 2910ce0: Add a demo GIF, the measured package size and clearer install notes to the README, and more specific npm keywords. No code changes.
+- 5ff2d62: Shorten the README support section to a single sponsor link. No code changes.
+
 ## 0.2.2
 
 ### Patch Changes
