@@ -1,0 +1,53 @@
+name: Tried the README example
+description: Tell us how it went when you followed the README in a fresh app.
+title: 'Feedback: tried the README example'
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying react-winkit. The test: start a fresh Vite + React app, install from npm and get the "Modal manager" example from the README running, without asking for help. Where you got stuck is the most useful part.
+  - type: input
+    id: time
+    attributes:
+      label: How long did it take?
+      description: From an empty folder to the example working, or until you gave up.
+      placeholder: 12 minutes
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Did you get the example working?
+      options:
+        - Yes, without help
+        - Yes, after a workaround
+        - No
+    validations:
+      required: true
+  - type: textarea
+    id: stuck
+    attributes:
+      label: Where did you get stuck or have to guess?
+      description: Include any error message.
+  - type: textarea
+    id: readme
+    attributes:
+      label: Was anything in the README unclear or missing?
+  - type: textarea
+    id: install
+    attributes:
+      label: Did anything in the install put you off?
+      description: For example the five peer packages or the stylesheet import.
+  - type: textarea
+    id: use
+    attributes:
+      label: Would you use it in a real project? Why, or why not?
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Versions
+      description: react-winkit, React, browser and operating system.
+      placeholder: react-winkit 0.2.3, React 19.3, Firefox 150, macOS

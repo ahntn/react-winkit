@@ -7,6 +7,10 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/ahntn/react-winkit/ci.yml?branch=main&label=CI)](https://github.com/ahntn/react-winkit/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/react-winkit)](https://github.com/ahntn/react-winkit/blob/main/LICENSE)
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ahntn/react-winkit/main/docs/media/hero.gif" alt="Two floating windows in the Storybook demo: one is dragged by its title bar, the other is brought to front, resized from its corner and moved with the arrow keys. Then a confirm dialog opened with await open() is dismissed and closed, and the page shows the result." width="760">
+</p>
+
 An accessible React modal that can be dragged and resized, plus a modal manager for opening modals imperatively and awaiting their result.
 
 Unlike a plain `<dialog>`, react-winkit lets users reposition and resize the window without any extra wiring. The modal manager opens components imperatively and returns a typed promise result, so you can `await open(Confirm, props)` and act on what the user chose. Multiple modals stack automatically, with Escape routed to the topmost one.
@@ -35,7 +39,7 @@ Unlike a plain `<dialog>`, react-winkit lets users reposition and resize the win
 - [Tests](#tests)
 - [Contributing](#contributing)
 - [Known limitations](#known-limitations)
-- [Roadmap](ROADMAP.md)
+- [Roadmap](https://github.com/ahntn/react-winkit/blob/main/ROADMAP.md)
 - [Support](#support)
 
 ## Live demo
@@ -44,11 +48,9 @@ Browse interactive examples in Storybook: **[ahntn.github.io/react-winkit](https
 
 ## Install
 
-```bash
-npm install react-winkit react react-dom motion@^11 xstate@^5 @radix-ui/react-dialog@^1.3
-```
+react-winkit is at 0.x: the API may change before 1.0 (see the [roadmap](https://github.com/ahntn/react-winkit/blob/main/ROADMAP.md)).
 
-Peer packages kept separate so you control the version and avoid duplicate copies in your bundle:
+It has five peer packages, kept separate so you control their versions and avoid duplicate copies in your bundle:
 
 | Package                  | Why                                                                 |
 | ------------------------ | ------------------------------------------------------------------- |
@@ -56,6 +58,12 @@ Peer packages kept separate so you control the version and avoid duplicate copie
 | `motion`                 | Enter/exit animations and drag                                      |
 | `xstate`                 | Drag/resize state machine                                           |
 | `@radix-ui/react-dialog` | Accessible dialog primitive (focus trap, `aria-modal`, scroll lock) |
+
+```bash
+npm install react-winkit react react-dom motion@^11 xstate@^5 @radix-ui/react-dialog@^1.3
+```
+
+react-winkit itself is 9.3 kB gzipped (ESM build) plus 1.3 kB of CSS, not counting the peer packages. CI measures this on every run with `pnpm size`.
 
 Import the stylesheet once in your app:
 
@@ -225,6 +233,8 @@ Unit tests (Vitest + jsdom) and browser-based accessibility tests (Storybook's V
 ## Contributing
 
 See [CONTRIBUTING.md](https://github.com/ahntn/react-winkit/blob/main/CONTRIBUTING.md).
+
+Tried the README example in a fresh app? [Tell us how it went](https://github.com/ahntn/react-winkit/issues/new?template=feedback.yml), especially where you got stuck.
 
 Changes are tracked in [CHANGELOG.md](https://github.com/ahntn/react-winkit/blob/main/CHANGELOG.md).
 

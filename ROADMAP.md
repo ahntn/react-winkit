@@ -9,7 +9,6 @@ the evidence work below is completed.
   `docs/a11y-notes.md`
 - Touch drag and resize tested on a physical device
 - Feedback from developers trying the README example from scratch
-- Measured package size reported from CI
 
 The comparison with existing dialog and window libraries is in
 [docs/comparison.md](docs/comparison.md).
